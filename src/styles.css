@@ -304,3 +304,33 @@
     transform: none;
   }
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1a1815 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .grid-paper {
+    background-image: none !important;
+  }
+
+  article,
+  section > div {
+    break-inside: avoid;
+  }
+}

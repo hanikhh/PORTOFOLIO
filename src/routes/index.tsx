@@ -1,17 +1,27 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Check, Copy, Download, Eye, FileDown, MapPin, Menu, X } from "lucide-react";
+import { toast } from "sonner";
 
-import portrait from "@/assets/portrait.jpg";
 import daisy from "@/assets/daisy-head.png";
+import heroPortrait from "@/assets/images/hanik_portrait_placeholder_1796360083598.jpg";
 import { About, Contact, Marquee } from "@/components/portfolio/Bits";
+import { CertificatesSection } from "@/components/portfolio/CertificatesSection";
+import { CoreSkillsSection } from "@/components/portfolio/CoreSkillsSection";
 import { CursorBloom } from "@/components/portfolio/CursorBloom";
+import { EducationSection } from "@/components/portfolio/EducationSection";
+import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
+import { ManualImageSlot } from "@/components/portfolio/ManualImageSlot";
+import { PdfPreviewDialog } from "@/components/portfolio/PdfPreviewDialog";
+import { ProjectDeckSection } from "@/components/portfolio/ProjectDeckSection";
 import { RoleLab } from "@/components/portfolio/RoleLab";
 import { ScrollStem } from "@/components/portfolio/ScrollStem";
-import { WorkRail } from "@/components/portfolio/WorkRail";
+import { PDF_DOCUMENTS, PROFILE, type PdfDocumentItem } from "@/data/portfolioData";
 import { useReveal } from "@/hooks/useReveal";
 
-const title = "Aulia Rahma — UI/UX Designer & Frontend Developer";
+const title = "Hanik Hatul Halimah — Portofolio Proyek, Pengalaman & Sertifikasi";
 const description =
-  "Portofolio Aulia Rahma, lulusan Teknik Informatika yang bekerja di UI/UX design, frontend development, dan back office.";
+  "Portofolio visual Hanik Hatul Halimah (S1 Teknik Informatika UNISBA Blitar 2022–2026): SapaSehat, GoGoals, Agung Konveksi, Batik Djojo Koesoemo, MSIB Batch 7 ERP Odoo 17, dan sertifikasi.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,18 +31,19 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
 });
 
-const nav = [
+const navLinks = [
   ["Tentang", "#tentang"],
-  ["Peran", "#peran"],
-  ["Karya", "#karya"],
-  ["Kontak", "#kontak"],
-];
+  ["Keahlian", "#keahlian"],
+  ["Proyek", "#proyek"],
+  ["Pengalaman", "#pengalaman"],
+  ["Pendidikan", "#pendidikan"],
+  ["Sertifikat", "#sertifikat"],
+] as const;
 
 function HopWord({ word, className = "" }: { word: string; className?: string }) {
   return (
@@ -48,13 +59,13 @@ function HopWord({ word, className = "" }: { word: string; className?: string })
 
 function SeedBadge() {
   return (
-    <div className="relative h-32 w-32 shrink-0">
+    <div className="relative hidden h-28 w-28 shrink-0 md:block">
       <svg viewBox="0 0 120 120" className="spin-slow h-full w-full">
         <defs>
           <path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
         </defs>
-        <text className="fill-ink font-sans text-[10px] tracking-[0.3em] uppercase">
-          <textPath href="#ring">terbuka untuk kerja · 2026 ·</textPath>
+        <text className="fill-ink font-sans text-[9.5px] font-semibold tracking-[0.26em] uppercase">
+          <textPath href="#ring">siap belajar · UNISBA 2026 ·</textPath>
         </text>
       </svg>
       <img
@@ -62,103 +73,246 @@ function SeedBadge() {
         alt=""
         width={700}
         height={700}
-        className="absolute inset-0 m-auto h-12 w-12 object-contain"
+        className="absolute inset-0 m-auto h-11 w-11 object-contain"
       />
     </div>
   );
 }
 
+function computeAgeYearsWib(nowMs: number): number {
+  const wib = new Date(nowMs + 7 * 3600 * 1000);
+  const year = wib.getUTCFullYear();
+  const month = wib.getUTCMonth(); // 0-indexed (Oktober = 9)
+  const day = wib.getUTCDate();
+
+  let age = year - 2003;
+  if (month < 9 || (month === 9 && day < 2)) {
+    age -= 1;
+  }
+  return age;
+}
+
+function useAgeYears() {
+  const [ageYears, setAgeYears] = useState<number | null>(null);
+  useEffect(() => {
+    const update = () => setAgeYears(computeAgeYearsWib(Date.now()));
+    update();
+    const id = setInterval(update, 60_000);
+    return () => clearInterval(id);
+  }, []);
+  return ageYears;
+}
+
 function Index() {
   const revealRef = useReveal<HTMLElement>();
+  const ageYears = useAgeYears();
+  const [selectedDoc, setSelectedDoc] = useState<PdfDocumentItem | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const cvDoc = PDF_DOCUMENTS["cvHanik"];
+
+  const handleCopyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      toast.success("Tautan portofolio disalin", {
+        description:
+          "Pastikan izin berbagi disetel ke 'Siapa saja yang memiliki tautan dapat melihat'.",
+      });
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      toast.info("Salin URL dari bilah alamat browser untuk membagikan portofolio.");
+    }
+  };
+
+  const handlePrintPdf = () => {
+    toast.info("Pilih 'Simpan sebagai PDF' pada dialog cetak browser.");
+    setTimeout(() => window.print(), 250);
+  };
 
   return (
     <main ref={revealRef} className="grid-paper min-h-screen bg-background text-foreground">
-      <CursorBloom />
-      <ScrollStem />
+      <div className="no-print">
+        <CursorBloom />
+        <ScrollStem />
+      </div>
 
-      <header className="sticky top-0 z-30 border-b border-ink/10 bg-background/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
-          <a href="#top" className="font-display text-lg tracking-tight">
-            aulia<span className="text-petal">.</span>
+      {/* 3-Zone Sticky Header */}
+      <header className="no-print sticky top-0 z-30 border-b border-ink/15 bg-background/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5 md:px-10">
+          <a href="#top" className="shrink-0 font-display text-xl tracking-tight text-foreground">
+            hanik<span className="text-petal">.</span>
           </a>
-          <nav className="hidden gap-8 text-sm md:flex">
-            {nav.map(([label, href]) => (
-              <a key={href} href={href} className="story-link text-muted-foreground">
+
+          <nav className="hidden items-center gap-6 text-sm whitespace-nowrap md:flex">
+            {navLinks.map(([label, href]) => (
+              <a key={href} href={href} className="story-link text-foreground/80 hover:text-ink">
                 {label}
               </a>
             ))}
           </nav>
-          <a
-            href="#kontak"
-            data-bloom="sapa saya"
-            className="sticker rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground"
-          >
-            Hubungi saya
-          </a>
+
+          <div className="flex items-center gap-2">
+            <a
+              href="#kontak"
+              data-bloom="hubungi"
+              className="sticker shrink-0 rounded-xl bg-primary px-4 py-2 text-xs font-semibold whitespace-nowrap text-primary-foreground md:text-sm"
+            >
+              Hubungi
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Buka menu"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-ink/25 bg-card text-foreground md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
+
+        {mobileMenuOpen ? (
+          <div className="border-t border-ink/10 bg-background px-6 py-4 md:hidden">
+            <nav className="grid gap-3 text-sm">
+              {navLinks.map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-medium text-foreground"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        ) : null}
       </header>
 
+      {/* Visual-First Hero (80% Imagery/Cards, 20% Concise Text) */}
       <section id="top" className="grain relative overflow-hidden">
         <div
-          className="pointer-events-none absolute -top-24 -right-20 h-[26rem] w-[26rem] rounded-full blur-3xl"
-          style={{ background: "var(--gradient-sun)", opacity: 0.4 }}
+          className="pointer-events-none absolute -top-24 -right-20 h-[24rem] w-[24rem] rounded-full blur-3xl print:hidden"
+          style={{ background: "var(--gradient-sun)", opacity: 0.35 }}
         />
-        <div className="mx-auto max-w-6xl px-6 pt-16 pb-10 md:px-10 md:pt-24">
-          <p className="reveal text-xs tracking-[0.35em] text-muted-foreground uppercase">
-            Aulia Rahma · S.Kom
-          </p>
 
-          <h1 className="reveal mt-6 font-display text-[3.4rem] leading-[0.88] md:text-[8rem]">
-            <HopWord word="Merancang" />
-            <br />
+        <div className="mx-auto max-w-6xl px-6 pt-10 pb-6 md:px-10 md:pt-14">
+          <div className="reveal flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+              <span className="text-foreground">{PROFILE.fullName}</span>
+              <span>·</span>
+              <span>{PROFILE.degree}</span>
+              <span>·</span>
+              <span>{PROFILE.university}</span>
+              <span>·</span>
+              <span>{PROFILE.years}</span>
+            </div>
+            <SeedBadge />
+          </div>
+
+          <h1 className="reveal mt-3 font-display text-[2.7rem] leading-[0.94] md:text-[5.4rem]">
+            <HopWord word="Lulusan" />{" "}
             <span className="italic text-petal">
-              <HopWord word="produk" />
+              <HopWord word="Informatika" />
             </span>{" "}
-            yang
-            <br />
-            <span className="text-outline-ink">
-              <HopWord word="bertumbuh." />
-            </span>
+            — rapi di <span className="text-outline-ink">data</span> &amp;{" "}
+            <span className="italic text-petal">antarmuka.</span>
           </h1>
 
-          <div className="reveal mt-10 grid items-end gap-10 md:grid-cols-[1fr_auto]">
-            <p className="max-w-lg leading-relaxed text-muted-foreground">
-              Lulusan Teknik Informatika yang merangkai desain antarmuka, kode frontend, dan
-              ketelitian back office jadi satu alur kerja yang rapi. Halaman ini suka disentuh —
-              ketuk, geser, dan lihat apa yang mekar.
-            </p>
-            <SeedBadge />
+          <div className="no-print reveal mt-6 flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center rounded-xl border border-ink/25 bg-card p-0.5">
+              <button
+                type="button"
+                onClick={handlePrintPdf}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-xs font-semibold text-background hover:opacity-90"
+              >
+                <FileDown className="h-3.5 w-3.5" />
+                Unduh PDF
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary"
+              >
+                {copied ? (
+                  <Check className="h-3.5 w-3.5 text-leaf" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5 text-petal" />
+                )}
+                {copied ? "Tersalin" : "Salin Tautan"}
+              </button>
+            </div>
+
+            {cvDoc ? (
+              <div className="inline-flex items-center rounded-xl border border-ink/25 bg-card p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedDoc(cvDoc)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  Lihat CV
+                </button>
+                <a
+                  href={cvDoc.url}
+                  download="CV - Hanik Hatul Halimah.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary"
+                >
+                  <Download className="h-3.5 w-3.5 text-petal" />
+                  Unduh CV
+                </a>
+              </div>
+            ) : null}
           </div>
         </div>
 
-        <div className="reveal mx-auto grid max-w-6xl gap-4 px-6 pb-16 md:grid-cols-[1.4fr_1fr] md:px-10">
-          <div className="relative overflow-hidden rounded-[2rem] border border-ink/20">
+        {/* Dominant Hero Visual Grid */}
+        <div className="reveal mx-auto grid max-w-6xl gap-5 px-6 pb-14 md:grid-cols-[1.15fr_0.85fr] md:px-10">
+          <div className="relative overflow-hidden rounded-[2rem] border-[1.5px] border-ink bg-card">
             <img
-              src={portrait}
-              alt="Aulia Rahma memegang bunga daisy"
-              width={1024}
-              height={1280}
-              className="h-[22rem] w-full object-cover object-[50%_25%] md:h-[30rem]"
+              src={heroPortrait}
+              alt="Ilustrasi potret lulusan Informatika — silakan ganti manual dengan foto asli Hanik Hatul Halimah"
+              className="h-[22rem] w-full object-cover object-[50%_18%] md:h-[27rem]"
             />
-            <span className="absolute bottom-5 left-5 rounded-full bg-background/85 px-4 py-2 text-[10px] tracking-[0.25em] uppercase backdrop-blur">
-              Bandung, Indonesia
-            </span>
-          </div>
-          <div className="grid gap-4">
-            <div className="sticker flex flex-1 flex-col justify-between rounded-[2rem] bg-card p-7">
-              <span className="text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
-                Sedang mencari
+            <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-ink/30 bg-background/90 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur-sm">
+                <MapPin className="h-3.5 w-3.5 text-petal" />
+                {PROFILE.city}
               </span>
-              <p className="mt-6 font-display text-2xl leading-snug">
-                Peran junior di UI/UX, frontend, atau back office.
-              </p>
+              <ManualImageSlot label="Gambar Ilustrasi · Ganti dg Foto Asli" />
             </div>
+          </div>
+
+          <div className="grid gap-4">
+            <div className="sticker flex flex-col justify-between rounded-[2rem] bg-card p-6">
+              <div>
+                <span className="text-[10px] font-semibold tracking-[0.24em] text-muted-foreground uppercase">
+                  Eksplorasi Karier (Tanpa Jabatan Kaku)
+                </span>
+                <p className="mt-2 font-display text-2xl leading-snug text-foreground">
+                  Administrasi &amp; Data Entry · UI/UX Design · ERP Odoo
+                </p>
+              </div>
+
+              <div className="mt-5 rounded-xl border border-ink/15 bg-secondary/60 p-3.5 text-xs">
+                <div className="text-[10px] tracking-wider text-muted-foreground uppercase">
+                  Usia
+                </div>
+                <div className="mt-0.5 font-display text-2xl text-foreground tabular-nums">
+                  {ageYears !== null ? `${ageYears} Tahun` : "23 Tahun"}
+                </div>
+              </div>
+            </div>
+
             <a
-              href="#karya"
-              data-bloom="ke kebun karya"
-              className="sticker flex items-center justify-between rounded-[2rem] bg-ink px-7 py-6 font-display text-xl text-background"
+              href="#proyek"
+              data-bloom="lihat proyek"
+              className="sticker flex items-center justify-between rounded-[2rem] bg-ink px-7 py-5 font-display text-xl text-background"
             >
-              Lihat karya <span>↓</span>
+              Lihat proyek &amp; grafik hasil <span>↓</span>
             </a>
           </div>
         </div>
@@ -167,8 +321,20 @@ function Index() {
       <Marquee />
       <About />
       <RoleLab />
-      <WorkRail />
+      <CoreSkillsSection />
+      <ProjectDeckSection onOpenPdf={setSelectedDoc} />
+      <ExperienceSection onOpenPdf={setSelectedDoc} />
+      <EducationSection onOpenPdf={setSelectedDoc} />
+      <CertificatesSection onOpenPdf={setSelectedDoc} />
       <Contact />
+
+      <PdfPreviewDialog
+        doc={selectedDoc}
+        open={Boolean(selectedDoc)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedDoc(null);
+        }}
+      />
     </main>
   );
 }
