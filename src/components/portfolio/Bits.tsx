@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 
 import daisy from "@/assets/daisy-head.png";
-import texture from "@/assets/sunflower-texture.jpg";
+import texture from "@/assets/images/FOTO 4X6.png";
 import { PROFILE } from "@/data/portfolioData";
 
 export function Marquee() {
@@ -68,13 +68,6 @@ export function About() {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="rounded-2xl border border-ink/15 bg-secondary/60 px-4 py-3 text-xs text-foreground">
-            <div className="font-semibold">
-              {PROFILE.university} · {PROFILE.years}
-            </div>
-            <div className="mt-0.5 text-muted-foreground">{PROFILE.highSchool}</div>
           </div>
         </div>
 

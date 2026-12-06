@@ -1,4 +1,8 @@
-import daisy from "@/assets/daisy-head.png";
+import tk from "@/assets/alhidayah.jpg";
+import sd from "@/assets/min.png";
+import smp from "@/assets/smp.png";
+import sma from "@/assets/logo-smada.webp";
+import unisba from "@/assets/unisba.png";
 import batikImg from "@/assets/images/batik_ecommerce_mockup_1796360084693.jpg";
 import erpImg from "@/assets/images/erp_odoo_mockup_1796360085344.jpg";
 import gogoalsImg from "@/assets/images/gogoals_mobile_mockup_1796360085629.jpg";
@@ -126,10 +130,7 @@ export interface FlagshipProject {
 }
 
 export const PROFILE = {
-  fullName: "Hanik Hatul Halimah",
   degree: "S1 Teknik Informatika",
-  university: "Universitas Islam Balitar (UNISBA)",
-  years: "2022 – 2026",
   birthDate: "2003-10-02",
   birthDateLabel: "2 Oktober 2003",
   gpa: "3.70 / 4.00",
@@ -159,7 +160,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Dokumen Utama",
     coreSkills: ["Ringkasan Akademik", "MSIB 7 Odoo", "Publikasi & Sertifikat"],
     summary: "Ringkasan CV lengkap pendidikan, pengalaman studi independen, dan sertifikasi.",
-    url: "/assets/aistudio/CV_-_Hanik_Hatul_Halimah_b5eaae1d.pdf",
+    url: "/assets/file/CV_-_Hanik_Hatul_Halimah_b5eaae1d.pdf",
     usePdfEmbedPreview: true,
     totalPages: 1,
   },
@@ -173,7 +174,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Dokumen Utama",
     coreSkills: ["Transkrip S1 TI", "Rekap Nilai MSIB 7", "Lampiran Sertifikat"],
     summary: "Bundel transkrip akademik, nilai kompetensi MSIB Batch 7, dan sertifikat.",
-    url: "/assets/aistudio/Dokumen_Pendukung_-_Hanik_Hatul_Halimah_8ba59325.pdf",
+    url: "/assets/file/Dokumen_Pendukung_-_Hanik_Hatul_Halimah_8ba59325.pdf",
     usePdfEmbedPreview: true,
     totalPages: 12,
   },
@@ -187,7 +188,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Akademik & Seminar",
     coreSkills: ["Agile Scrum", "React + NestJS + MySQL", "Hotspot & Audio", "UAT n=30"],
     summary: "Laporan tugas akhir platform e-commerce & reservasi kelas membatik.",
-    url: "/assets/aistudio/SKRIPSI_-_Hanik_Hatul_Halimah_8039cf94.pdf",
+    url: "/assets/file/SKRIPSI_-_Hanik_Hatul_Halimah_8039cf94.pdf",
     previewImages: ["/assets/previews/skripsi_p1.png"],
   },
   artikelInotek: {
@@ -201,7 +202,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Akademik & Seminar",
     coreSkills: ["Penulisan Ilmiah", "Metode Agile", "UAT 91,78%"],
     summary: "Artikel prosiding nasional e-commerce Batik Djojo Koesoemo Blitar.",
-    url: "/assets/aistudio/2478-2487_-_Rancang_Bangun_Sistem_E-Commerce_Batik_Djojo_Koesoemo_Blitar_dengan_Pendekatan_Digital_Storytelling_Menggunakan_Metode_Agile_9f40e793.pdf",
+    url: "/assets/file/2478-2487_-_Rancang_Bangun_Sistem_E-Commerce_Batik_Djojo_Koesoemo_Blitar_dengan_Pendekatan_Digital_Storytelling_Menggunakan_Metode_Agile_9f40e793.pdf",
     previewImages: ["/assets/previews/artikel_inotek_p1.png"],
   },
   loaInotek: {
@@ -215,7 +216,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Akademik & Seminar",
     coreSkills: ["Publikasi Nasional", "Peer-Review"],
     summary: "Surat penerimaan resmi naskah Paper-78 pada SEMNAS INOTEK X 2026.",
-    url: "/assets/aistudio/LOA_PROSIDING_-_HANIK_HATUL_HALIMAH_b3f6bdad.pdf",
+    url: "/assets/file/LOA_PROSIDING_-_HANIK_HATUL_HALIMAH_b3f6bdad.pdf",
     previewImages: ["/assets/previews/loa_inotek_p1.png"],
     totalPages: 1,
   },
@@ -230,7 +231,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Akademik & Seminar",
     coreSkills: ["Presentasi Riset", "Komunikasi Ilmiah"],
     summary: "Penghargaan pemakalah Seminar Nasional Inovasi Teknologi 2026.",
-    url: "/assets/aistudio/Sertifikat-Hanik_Hatul_Halimah-159_FTIK-UN_PGRI_Kd_INOTEK_PMKL_2026_a0ac8ef5.pdf",
+    url: "/assets/file/Sertifikat-Hanik_Hatul_Halimah-159_FTIK-UN_PGRI_Kd_INOTEK_PMKL_2026_a0ac8ef5.pdf",
     previewImages: ["/assets/previews/sertif_inotek_p1.png"],
     totalPages: 1,
   },
@@ -245,7 +246,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Akademik & Seminar",
     coreSkills: ["Flowchart & DAD", "MySQL 5 Tabel", "Black Box 7/7"],
     summary: "Jurnal perancangan web pemesanan kaos custom di Agung Konveksi Blitar.",
-    url: "/assets/aistudio/9681-Article_Text-37101-1-10-20240506_0f2f5050.pdf",
+    url: "/assets/file/9681-Article_Text-37101-1-10-20240506_0f2f5050.pdf",
     previewImages: ["/assets/previews/artikel_jati_p1.png"],
   },
   loaJati: {
@@ -259,7 +260,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Akademik & Seminar",
     coreSkills: ["Publikasi Jurnal", "Dokumentasi Sistem"],
     summary: "Surat penerimaan publikasi Jurnal JATI Volume 8 Nomor 3.",
-    url: "/assets/aistudio/LOA_8b748dae.pdf",
+    url: "/assets/file/LOA_8b748dae.pdf",
     previewImages: ["/assets/previews/loa_jati_p1.png"],
     totalPages: 1,
   },
@@ -274,7 +275,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "MSIB & ERP",
     coreSkills: ["Odoo 17 BoM/MO", "GAP & Blueprint", "UAT 40 Butir", "KNIME"],
     summary: "Sertifikat kelulusan resmi dari mitra industri plus 4 halaman penilaian per materi.",
-    url: "/assets/aistudio/cb94d658-62b6-4190-bd3d-7b052bc2682c-Hanik_Hatul_Halimah_-_CTECH_FINAL_Sertifikat-MSIB-7..pptx_9f9b81f6.pdf",
+    url: "/assets/file/cb94d658-62b6-4190-bd3d-7b052bc2682c-Hanik_Hatul_Halimah_-_CTECH_FINAL_Sertifikat-MSIB-7..pptx_9f9b81f6.pdf",
     previewImages: [
       "/assets/previews/msib_ctech_p1.png",
       "/assets/previews/msib_ctech_p2.png",
@@ -295,7 +296,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "MSIB & ERP",
     coreSkills: ["Studi Independen Nasional", "Disiplin 908 Jam", "Kolaborasi Lintas Kampus"],
     summary: "Sertifikat kepesertaan resmi dari Pusat Kampus Merdeka Kemendikbudristek.",
-    url: "/assets/aistudio/1735537225025_9a2325d1.pdf",
+    url: "/assets/file/1735537225025_9a2325d1.pdf",
     previewImages: ["/assets/previews/msib_kemendikbud_p1.png"],
     totalPages: 1,
   },
@@ -309,7 +310,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "MSIB & ERP",
     coreSkills: ["ERP-APSI", "Odoo SOL/SOO/SOD", "Diagram & DB"],
     summary: "Silabus kompetensi teknis implementasi Odoo, sistem & data science.",
-    url: "/assets/aistudio/_Ctech__Learning_Path_MSIB_Batch_7_ef0d39cb.pdf",
+    url: "/assets/file/_Ctech__Learning_Path_MSIB_Batch_7_ef0d39cb.pdf",
     previewImages: ["/assets/previews/msib_lp_p1.png"],
   },
   msibLaporan: {
@@ -322,7 +323,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "MSIB & ERP",
     coreSkills: ["Fishbone & BPMN", "CoA & Master Data", "Manual Book"],
     summary: "Dokumentasi lengkap konfigurasi Odoo 17 Green Manufacturer & KNIME.",
-    url: "/assets/aistudio/Laporan_Akhir_merged_e9ea1ad5.pdf",
+    url: "/assets/file/Laporan_Akhir_merged_e9ea1ad5.pdf",
     usePdfEmbedPreview: true,
   },
   sapasehat: {
@@ -335,7 +336,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Dokumen Utama",
     coreSkills: ["Alur Telemedisin", "Pengingat Obat", "26 Layar Mobile"],
     summary: "26 layar prototipe konsultasi kesehatan & pengingat obat di Figma.",
-    url: "/assets/aistudio/SapaSehat_compressed_92504986.pdf",
+    url: "/assets/file/SapaSehat_compressed_92504986.pdf",
     previewImages: ["/assets/previews/sapasehat_p8.png"],
   },
   gogoals: {
@@ -348,7 +349,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Dokumen Utama",
     coreSkills: ["Donut Progres 70%", "Tabungan Grup", "15 Layar Mobile"],
     summary: "15 layar prototipe tabungan kolaboratif GoGoals di Figma.",
-    url: "/assets/aistudio/GoGoals_c0d473df.pdf",
+    url: "/assets/file/GoGoals_c0d473df.pdf",
     previewImages: ["/assets/previews/gogoals_p2.png"],
   },
   dicodingAi: {
@@ -362,7 +363,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Dicoding",
     coreSkills: ["Taksonomi AI & ML", "Kualitas Data", "Etika AI"],
     summary: "Dasar kecerdasan buatan, alur persiapan data, dan pemanfaatan industri.",
-    url: "/assets/aistudio/sertifikat_course_653_4070132_080624141424_19957dcd.pdf",
+    url: "/assets/file/sertifikat_course_653_4070132_080624141424_19957dcd.pdf",
     previewImages: ["/assets/previews/dicoding_ai_p1.png", "/assets/previews/dicoding_ai_p2.png"],
     totalPages: 2,
   },
@@ -377,7 +378,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Dicoding",
     coreSkills: ["Grafik Bebas Bias", "Prinsip Gestalt", "Google Sheets Data"],
     summary: "Mengubah data mentah menjadi grafik laporan yang jelas dan efektif.",
-    url: "/assets/aistudio/sertifikat_course_177_4070132_140724225626_12a05f30.pdf",
+    url: "/assets/file/sertifikat_course_177_4070132_140724225626_12a05f30.pdf",
     previewImages: ["/assets/previews/dicoding_vis_p1.png", "/assets/previews/dicoding_vis_p2.png"],
     totalPages: 2,
   },
@@ -392,7 +393,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Dicoding",
     coreSkills: ["RDBMS & DDL/DML", "SELECT & JOIN", "Agregasi Data"],
     summary: "Ekstraksi, penyaringan, dan pengelolaan data pada basis data relasional.",
-    url: "/assets/aistudio/sertifikat_course_600_4070132_160724205349_7f056705.pdf",
+    url: "/assets/file/sertifikat_course_600_4070132_160724205349_7f056705.pdf",
     previewImages: [
       "/assets/previews/dicoding_sql_p1.png",
       "/assets/previews/dicoding_sql_p2.png",
@@ -411,7 +412,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Dicoding",
     coreSkills: ["List & Dictionary", "Fungsi & OOP", "Unit Testing"],
     summary: "Sintaks dasar Python, struktur data, modularisasi fungsi, & pengujian.",
-    url: "/assets/aistudio/sertifikat_course_86_4070132_210724094320_9edbd27f.pdf",
+    url: "/assets/file/sertifikat_course_86_4070132_210724094320_9edbd27f.pdf",
     previewImages: [
       "/assets/previews/dicoding_py_p1.png",
       "/assets/previews/dicoding_py_p2.png",
@@ -430,7 +431,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Data & Bahasa",
     coreSkills: ["Part of Speech", "Tata Bahasa Dasar", "Struktur Kalimat"],
     summary: "Pelatihan dasar tata bahasa Inggris tertulis.",
-    url: "/assets/aistudio/4AMIEZrLC1VC1IDLppiCNZYKl313-1dKtBtnaU7gHOqfypR0U_64b5ad14.pdf",
+    url: "/assets/file/4AMIEZrLC1VC1IDLppiCNZYKl313-1dKtBtnaU7gHOqfypR0U_64b5ad14.pdf",
     previewImages: ["/assets/previews/myskill_en_p1.png"],
     totalPages: 1,
   },
@@ -445,7 +446,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Data & Bahasa",
     coreSkills: ["Listening (55)", "Structure (60)", "Reading Teknis (53)"],
     summary: "Pemahaman dokumentasi teknis dan literatur berbahasa Inggris.",
-    url: "/assets/aistudio/Hanik_Hatul_Halimah_647adc5c.pdf",
+    url: "/assets/file/Hanik_Hatul_Halimah_647adc5c.pdf",
     previewImages: ["/assets/previews/toefl_560_p1.png"],
     totalPages: 1,
   },
@@ -460,7 +461,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "Data & Bahasa",
     coreSkills: ["Siklus Data Science", "Analisis Masalah", "Sektor Bisnis"],
     summary: "Pemetaan masalah bisnis berbasis pengolahan data lintas sektor.",
-    url: "/assets/aistudio/Sertifikat_HANIK_HATUL_HALIMAH_Pengenalan_Data_Science_dan_Pemanfaatannya_di_Berbagai_Sektor_80e751ef.pdf",
+    url: "/assets/file/Sertifikat_HANIK_HATUL_HALIMAH_Pengenalan_Data_Science_dan_Pemanfaatannya_di_Berbagai_Sektor_80e751ef.pdf",
     previewImages: ["/assets/previews/komdigi_ds_p1.png", "/assets/previews/komdigi_ds_p2.png"],
     totalPages: 2,
   },
@@ -999,35 +1000,35 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     level: "TK",
     institution: "Nama TK (Ganti logo & nama sekolah)",
     programOrMajor: "Taman Kanak-Kanak",
-    period: "Tahun Masuk – Lulus",
-    location: "Kota / Kabupaten",
+    period: "2007 – 2010",
+    location: "Kota Blitar, Jawa Timur",
     highlight: "Nilai / Rata-rata",
     isPlaceholder: true,
-    logoUrl: daisy,
+    logoUrl: tk,
   },
   {
     id: "edu-sd",
     index: "02",
     level: "SD",
-    institution: "Nama SD / MI (Ganti logo & nama sekolah)",
+    institution: "MIN Gedog Kota Blitar",
     programOrMajor: "Sekolah Dasar / Madrasah Ibtidaiyah",
-    period: "Tahun Masuk – Lulus",
-    location: "Kota / Kabupaten",
+    period: "2010 – 2016",
+    location: "Kota Blitar, Jawa Timur",
     highlight: "Nilai / Rata-rata",
     isPlaceholder: true,
-    logoUrl: daisy,
+    logoUrl: sd,
   },
   {
     id: "edu-smp",
     index: "03",
     level: "SMP",
-    institution: "Nama SMP / MTs (Ganti logo & nama sekolah)",
+    institution: "SMP Negeri 2 Blitar",
     programOrMajor: "Sekolah Menengah Pertama / Madrasah Tsanawiyah",
-    period: "Tahun Masuk – Lulus",
-    location: "Kota / Kabupaten",
+    period: "2016 – 2019",
+    location: "Kota Blitar, Jawa Timur",
     highlight: "Nilai / Rata-rata",
     isPlaceholder: true,
-    logoUrl: daisy,
+    logoUrl: smp,
   },
   {
     id: "edu-sma",
@@ -1038,7 +1039,7 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     period: "2019 – 2022",
     location: "Kota Blitar, Jawa Timur",
     highlight: "Rata-rata 85,73",
-    logoUrl: daisy,
+    logoUrl: sma,
   },
   {
     id: "edu-s1",
@@ -1051,6 +1052,6 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     highlight: "IPK 3,70 / 4,00",
     notes:
       "Skripsi e-commerce UMKM Batik Djojo Koesoemo tuntas (menunggu yudisium/ijazah) · Peserta MSIB Batch 7 (908 jam) & penulis 2 publikasi ilmiah.",
-    logoUrl: daisy,
+    logoUrl: unisba,
   },
 ];

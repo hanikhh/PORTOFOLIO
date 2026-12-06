@@ -4,7 +4,8 @@ import { Check, Copy, Download, Eye, FileDown, MapPin, Menu, X } from "lucide-re
 import { toast } from "sonner";
 
 import daisy from "@/assets/daisy-head.png";
-import heroPortrait from "@/assets/images/hanik_portrait_placeholder_1796360083598.jpg";
+import daisyFlowers from "@/assets/daisy.png";
+import heroPortrait from "@/assets/images/Hanik Profil.png";
 import { About, Contact, Marquee } from "@/components/portfolio/Bits";
 import { CertificatesSection } from "@/components/portfolio/CertificatesSection";
 import { CoreSkillsSection } from "@/components/portfolio/CoreSkillsSection";
@@ -19,9 +20,9 @@ import { ScrollStem } from "@/components/portfolio/ScrollStem";
 import { PDF_DOCUMENTS, PROFILE, type PdfDocumentItem } from "@/data/portfolioData";
 import { useReveal } from "@/hooks/useReveal";
 
-const title = "Hanik Hatul Halimah — Portofolio Proyek, Pengalaman & Sertifikasi";
+const title = "Hanik Hatul Halimah";
 const description =
-  "Portofolio visual Hanik Hatul Halimah (S1 Teknik Informatika UNISBA Blitar 2022–2026): SapaSehat, GoGoals, Agung Konveksi, Batik Djojo Koesoemo, MSIB Batch 7 ERP Odoo 17, dan sertifikasi.";
+  "Portofolio Hanik Hatul Halimah";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,7 +66,7 @@ function SeedBadge() {
           <path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
         </defs>
         <text className="fill-ink font-sans text-[9.5px] font-semibold tracking-[0.26em] uppercase">
-          <textPath href="#ring">siap belajar · UNISBA 2026 ·</textPath>
+          <textPath href="#ring">Siap Bekerja  ·  Open to Work  ·  2026   ·  </textPath>
         </text>
       </svg>
       <img
@@ -197,27 +198,25 @@ function Index() {
           style={{ background: "var(--gradient-sun)", opacity: 0.35 }}
         />
 
-        <div className="mx-auto max-w-6xl px-6 pt-10 pb-6 md:px-10 md:pt-14">
+        <div className="mx-auto max-w-6xl px-6 pt-10 pb-6 md:px-10 md:pt-10">
           <div className="reveal flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-              <span className="text-foreground">{PROFILE.fullName}</span>
-              <span>·</span>
-              <span>{PROFILE.degree}</span>
-              <span>·</span>
-              <span>{PROFILE.university}</span>
-              <span>·</span>
-              <span>{PROFILE.years}</span>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm md:text-base font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+              <span className="text-foreground">{PROFILE.degree}</span>
             </div>
             <SeedBadge />
           </div>
 
           <h1 className="reveal mt-3 font-display text-[2.7rem] leading-[0.94] md:text-[5.4rem]">
-            <HopWord word="Lulusan" />{" "}
-            <span className="italic text-petal">
-              <HopWord word="Informatika" />
+            <HopWord word="Hanik " />{" "}
+            <span className="text-petal">
+              <HopWord word=" Hatul " />
             </span>{" "}
-            — rapi di <span className="text-outline-ink">data</span> &amp;{" "}
-            <span className="italic text-petal">antarmuka.</span>
+            <span className="text-outline-ink">
+              <HopWord word=" Halimah," />
+            </span>{" "}
+            <span className="text-outline-ink">
+              <HopWord word=" S.Kom" />
+            </span>{" "}
           </h1>
 
           <div className="no-print reveal mt-6 flex flex-wrap items-center gap-2.5">
@@ -274,7 +273,7 @@ function Index() {
           <div className="relative overflow-hidden rounded-[2rem] border-[1.5px] border-ink bg-card">
             <img
               src={heroPortrait}
-              alt="Ilustrasi potret lulusan Informatika — silakan ganti manual dengan foto asli Hanik Hatul Halimah"
+              alt="Foto Hanik Hatul Halimah"
               className="h-[22rem] w-full object-cover object-[50%_18%] md:h-[27rem]"
             />
             <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2">
@@ -282,37 +281,46 @@ function Index() {
                 <MapPin className="h-3.5 w-3.5 text-petal" />
                 {PROFILE.city}
               </span>
-              <ManualImageSlot label="Gambar Ilustrasi · Ganti dg Foto Asli" />
             </div>
           </div>
 
           <div className="grid gap-4">
-            <div className="sticker flex flex-col justify-between rounded-[2rem] bg-card p-6">
-              <div>
+            <div className="sticker relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-card p-6 md:p-7">
+              <div className="relative z-10">
                 <span className="text-[10px] font-semibold tracking-[0.24em] text-muted-foreground uppercase">
                   Eksplorasi Karier (Tanpa Jabatan Kaku)
                 </span>
-                <p className="mt-2 font-display text-2xl leading-snug text-foreground">
+                <h2 className="mt-3 font-display text-xl leading-snug text-foreground md:text-2xl">
                   Administrasi &amp; Data Entry · UI/UX Design · ERP Odoo
-                </p>
+                </h2>
+
+                <div className="mt-5 translate-y-4 max-w-[220px] rounded-2xl border border-ink/15 bg-secondary/60 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                      Usia
+                    </span>
+                  </div>
+                  <div className="mt-1 font-display text-xl text-foreground tabular-nums md:text-2xl">
+                    {ageYears !== null ? `${ageYears} Tahun` : "23 Tahun"}
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-5 rounded-xl border border-ink/15 bg-secondary/60 p-3.5 text-xs">
-                <div className="text-[10px] tracking-wider text-muted-foreground uppercase">
-                  Usia
-                </div>
-                <div className="mt-0.5 font-display text-2xl text-foreground tabular-nums">
-                  {ageYears !== null ? `${ageYears} Tahun` : "23 Tahun"}
-                </div>
+              <div className="pointer-events-none absolute right-2 bottom-0 z-0 flex items-end">
+                <img
+                  src={daisyFlowers}
+                  alt="Bunga daisy dan bunga matahari"
+                  className="h-40 w-auto object-contain drop-shadow-sm md:h-52"
+                />
               </div>
             </div>
 
             <a
               href="#proyek"
               data-bloom="lihat proyek"
-              className="sticker flex items-center justify-between rounded-[2rem] bg-ink px-7 py-5 font-display text-xl text-background"
+              className="sticker flex items-center justify-center text-center rounded-[2rem] bg-ink px-7 py-5 font-display text-xl text-background"
             >
-              Lihat proyek &amp; grafik hasil <span>↓</span>
+              Lihat Proyek
             </a>
           </div>
         </div>
