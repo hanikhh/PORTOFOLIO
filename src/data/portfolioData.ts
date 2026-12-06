@@ -1,13 +1,28 @@
-import tk from "@/assets/alhidayah.jpg";
-import sd from "@/assets/min.png";
-import smp from "@/assets/smp.png";
-import sma from "@/assets/logo-smada.webp";
-import unisba from "@/assets/unisba.png";
+import tk from "@/assets/images/education/TK.webp";
+import sd from "@/assets/images/education/min.png";
+import smp from "@/assets/images/education/smp.png";
+import sma from "@/assets/images/education/logo-smada.webp";
+import unisba from "@/assets/images/education/unisba.png";
+import tkPortrait from "@/assets/images/education/Hanik_TK.png";
+import sdPortrait from "@/assets/images/education/Hanik_MI.png";
+import smpPortrait from "@/assets/images/education/Hanik_SMP.png";
+import smaPortrait from "@/assets/images/education/Hanik_SMA.png";
+import s1Portrait from "@/assets/images/education/Hanik_S1.png";
+import figmaLogo from "@/assets/images/skills/figma.svg";
+import odooLogo from "@/assets/images/skills/odoo.svg";
+import drawioLogo from "@/assets/images/skills/draw-io.svg";
+import wordLogo from "@/assets/images/skills/microsoft-word.svg";
+import pptLogo from "@/assets/images/skills/microsoft-powerpoint.svg";
+import excelLogo from "@/assets/images/skills/microsoft-excel.svg";
+import canvaLogo from "@/assets/images/skills/canva.png";
+import mysqlLogo from "@/assets/images/skills/mysql.svg";
+import knimeLogo from "@/assets/images/skills/knime.svg";
 import batikImg from "@/assets/images/batik_ecommerce_mockup_1796360084693.jpg";
 import erpImg from "@/assets/images/erp_odoo_mockup_1796360085344.jpg";
 import gogoalsImg from "@/assets/images/gogoals_mobile_mockup_1796360085629.jpg";
 import konveksiImg from "@/assets/images/konveksi_web_mockup_1796360084777.jpg";
 import sapasehatImg from "@/assets/images/sapasehat_mobile_mockup_1796360084692.jpg";
+import { execFile } from "child_process";
 
 export interface PdfDocumentItem {
   id: string;
@@ -99,6 +114,7 @@ export interface EducationItem {
   highlight?: string;
   notes?: string;
   photo?: string;
+  portraitPhoto: string;
   docId?: string;
   isPlaceholder?: boolean;
   logoUrl?: string;
@@ -144,23 +160,19 @@ export const PROFILE = {
   linkedinUrl: "https://linkedin.com/in/hanik-hatul-halimah",
   targetAreas: ["Administrasi & Data Entry", "UI/UX Design", "ERP Odoo (Dokumentasi & Analisis)"],
   honestSummary:
-    "Lulusan baru S1 Teknik Informatika UNISBA (IPK 3.70/4.00, menunggu yudisium). Belum memiliki pengalaman kerja penuh waktu, terbiasa menata dokumentasi sistem, alur ERP Odoo 17, dan prototipe mobile.",
-  careerGoal:
-    "Terbuka ditempatkan di Administrasi & Data Entry, UI/UX Design, atau ERP Odoo—siap belajar Excel operasional serta riset UX dari nol.",
+    "Saya nyaman bekerja dalam alur yang terstruktur dan jelas aturannya. Namun, tetap senang menghadirkan pendekatan yang kreatif saat menata tampilan maupun alur informasi. Pengalaman saya meliputi pengelolaan data, dokumentasi dan pengujian alur ERP Odoo 17, analisis data dasar, serta pembuatan rancangan antarmuka web dan aplikasi. Saya terbuka untuk berbagai peran di bidang administrasi dan pengelolaan data, operasional sistem ERP, maupun UI/UX design. Saya juga siap menyesuaikan diri dengan kebutuhan kerja tim.",
 };
 
 export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
   cvHanik: {
     id: "cvHanik",
     title: "Curriculum Vitae — Hanik Hatul Halimah",
-    shortLabel: "CV Lengkap",
-    issuer: "Hanik Hatul Halimah",
+    shortLabel: "CV Hanik",
     date: "2026",
     durationOrScore: "1 Halaman PDF",
-    category: "Dokumen Utama",
-    coreSkills: ["Ringkasan Akademik", "MSIB 7 Odoo", "Publikasi & Sertifikat"],
-    summary: "Ringkasan CV lengkap pendidikan, pengalaman studi independen, dan sertifikasi.",
-    url: "/assets/file/CV_-_Hanik_Hatul_Halimah_b5eaae1d.pdf",
+    coreSkills: ["ERP Odoo 17", "Data Management & Analytics", "UI/UX Design"],
+    summary: "Lulusan Teknik Informatika berpengalaman di ERP Odoo 17, dokumentasi sistem, data dasar, dan desain antarmuka.",
+    url: "/assets/file/CV_-_Hanik_Hatul_Halimah.pdf",
     usePdfEmbedPreview: true,
     totalPages: 1,
   },
@@ -526,6 +538,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Konfigurasi modul Manufacturing (BoM, WC, MO), Purchase, Inventory, & CoA pada studi kasus PT EcoBumi.",
     highlight: "Nilai ERP-APSI 100",
+    iconImage: odooLogo,
   },
   {
     id: "figma",
@@ -534,6 +547,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Menyusun alur prototipe mobile SapaSehat (26 layar) & GoGoals (15 layar) memakai aset UI gratis Figma.",
     highlight: "41 Layar Mobile",
+    iconImage: figmaLogo,
   },
   {
     id: "drawio",
@@ -542,6 +556,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Membuat Flowchart, DAD Level 0–1 (Agung Konveksi), & diagram BPMN O2C/P2P (MSIB Batch 7).",
     highlight: "Flowchart, DAD & BPMN",
+    iconImage: drawioLogo,
   },
   {
     id: "word",
@@ -550,6 +565,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Penulisan naskah Skripsi S1, System Blueprint, Manual Book Odoo, serta artikel JATI & INOTEK.",
     highlight: "Dokumentasi Rapi",
+    iconImage: wordLogo,
   },
   {
     id: "ppt",
@@ -558,6 +574,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Menyusun materi presentasi sidang skripsi, seminar nasional INOTEK X, & evaluasi akhir MSIB 7.",
     highlight: "Presentasi & Deck",
+    iconImage: pptLogo,
   },
   {
     id: "excel",
@@ -566,6 +583,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Menguasai input tabel dasar; masih perlu memperdalam rumus lanjut & siap dilatih untuk pekerjaan data.",
     highlight: "Siap Dilatih Cepat",
+    iconImage: excelLogo,
   },
   {
     id: "canva",
@@ -574,6 +592,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Membuat materi visual presentasi, infografis alur sistem, & dukungan konten visual sederhana.",
     highlight: "Visual Pendukung",
+    iconImage: canvaLogo
   },
   {
     id: "mysql",
@@ -582,6 +601,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Skema 5 tabel web Agung Konveksi, database Skripsi Batik Djojo, & lulus sertifikasi SQL Dicoding.",
     highlight: "Dicoding SQL 11 Jam",
+    iconImage: mysqlLogo
   },
   {
     id: "knime",
@@ -590,6 +610,7 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     proof:
       "Pembersihan data (data cleaning) & visualisasi alur kerja codeless pada modul Data Science MSIB 7.",
     highlight: "Nilai 89–91 MSIB",
+    iconImage: knimeLogo
   },
 ];
 
@@ -998,13 +1019,13 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     id: "edu-tk",
     index: "01",
     level: "TK",
-    institution: "Nama TK (Ganti logo & nama sekolah)",
+    institution: "TK Al-Hidayah IV Gedog I",
     programOrMajor: "Taman Kanak-Kanak",
     period: "2007 – 2010",
     location: "Kota Blitar, Jawa Timur",
-    highlight: "Nilai / Rata-rata",
     isPlaceholder: true,
     logoUrl: tk,
+    portraitPhoto: tkPortrait,
   },
   {
     id: "edu-sd",
@@ -1014,9 +1035,12 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     programOrMajor: "Sekolah Dasar / Madrasah Ibtidaiyah",
     period: "2010 – 2016",
     location: "Kota Blitar, Jawa Timur",
-    highlight: "Nilai / Rata-rata",
-    isPlaceholder: true,
+    highlight: "Nilai Ujian Nasional (UN): <b>249,5</b>/300",
+    isPlaceholder: true,    
+    notes:
+      "- Nilai Rata-rata Rapor:** 87,08**/100\n- Nilai Ujian Madrasah:** 88,07**/100\n- Nilai Ujian Nasional (UN)\n  - Bahasa Indonesia: **82,0**/100\n  - Matematika: **82,5**/100\n  - Ilmu Pengetahuan Alam: **85,0**/100",
     logoUrl: sd,
+    portraitPhoto: sdPortrait,
   },
   {
     id: "edu-smp",
@@ -1026,32 +1050,39 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     programOrMajor: "Sekolah Menengah Pertama / Madrasah Tsanawiyah",
     period: "2016 – 2019",
     location: "Kota Blitar, Jawa Timur",
-    highlight: "Nilai / Rata-rata",
+    highlight: "Nilai Ujian Nasional (UN): <b>341,5</b>/400",
     isPlaceholder: true,
+    notes: 
+      "- Nilai Rata-rata Rapor: **88,4**/100\n- Nilai Ujian Sekolah: **88,5**/100\n- Nilai Ujian Nasional (UN)\n  - Bahasa Indonesia: **94,0**/100\n  - Bahasa Inggris: **80,0**/100\n  - Matematika: **90,0**/100\n  - Ilmu Pengetahuan Alam: **77,5**/100\n- Prestasi\n  - Peringkat **3** Kelas VIII I",
     logoUrl: smp,
+    portraitPhoto: smpPortrait,
   },
   {
     id: "edu-sma",
     index: "04",
     level: "SMA",
     institution: "SMA Negeri 2 Blitar",
-    programOrMajor: "Jurusan IPA",
+    programOrMajor: "Sekolah Menengah Atas / Madrasah Aliyah",
     period: "2019 – 2022",
     location: "Kota Blitar, Jawa Timur",
-    highlight: "Rata-rata 85,73",
+    highlight: "Nilai Ujian Sekolah: **85,73**/100",
+    notes:
+      "Jurusan: **IPA (Ilmu Pengetahuan Alam)**",
     logoUrl: sma,
+    portraitPhoto: smaPortrait,
   },
   {
     id: "edu-s1",
     index: "05",
     level: "S1",
     institution: "Universitas Islam Balitar (UNISBA)",
-    programOrMajor: "S1 Teknik Informatika",
+    programOrMajor: "Strata 1 (S1)",
     period: "2022 – 2026",
     location: "Kota Blitar, Jawa Timur",
-    highlight: "IPK 3,70 / 4,00",
+    highlight: "IPK: **3,70**/4,00",
     notes:
-      "Skripsi e-commerce UMKM Batik Djojo Koesoemo tuntas (menunggu yudisium/ijazah) · Peserta MSIB Batch 7 (908 jam) & penulis 2 publikasi ilmiah.",
+      "- Program Studi: **Teknik Informatika**\n- Skripsi: **Rancang Bangun Sistem E-Commerce Berbasis Web dengan Pendekatan Digital Storytelling Menggunakan Metode Agile (Studi Kasus: Batik Djojo Koesoemo Blitar)**\n- Publikasi\n  - **Jurnal JATI ITN Malang Vol. 8 No. 3 (2024)**\n  - **Prosiding SEMNAS INOTEK X 2026**\n- Studi Independen Bersertifikat (MSIB) Batch 7\n  - **PT. Ctech ERP Indonesia:** Develop Digital Economy With Cloud Enterprise Resource Planning Odoo - System Integration, AI & Data Scientist",
     logoUrl: unisba,
+    portraitPhoto: s1Portrait,
   },
 ];

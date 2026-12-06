@@ -327,7 +327,7 @@ function ProjectCard({
                     </span>
                     <h4 className="mt-2 font-display text-lg text-foreground">{doc.title}</h4>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      {doc.issuer} · {doc.date}
+                      {doc.date}
                       {doc.durationOrScore ? ` · ${doc.durationOrScore}` : ""}
                     </p>
                   </div>

@@ -1,17 +1,24 @@
+import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import { nitro } from "nitro/vite";
+import { defineConfig } from "vite";
+import tsconfigPaths from "vite-tsconfig-paths";
+
 export default defineConfig({
-  vite: {
-    server: {
-      host: "0.0.0.0",
-      port: 3000,
-      allowedHosts: true,
-    },
-  },
-  nitro: {
-    preset: "node-server",
-  },
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
+  plugins: [
+    tanstackStart({
+      // Route the server bundle through src/server.ts for SSR error handling.
+      server: { entry: "server" },
+    }),
+    viteReact(),
+    tailwindcss(),
+    tsconfigPaths(),
+    ...nitro({ preset: "node-server" }),
+  ],
+  server: {
+    host: "0.0.0.0",
+    port: 3000,
+    allowedHosts: true,
   },
 });

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Award, ChevronDown, ExternalLink, Eye } from "lucide-react";
+import { Award, ExternalLink, Eye } from "lucide-react";
 
 import { CERTIFICATE_CATALOG_IDS, PDF_DOCUMENTS, type PdfDocumentItem } from "@/data/portfolioData";
 
@@ -14,10 +14,6 @@ function CertificateCard({
   doc: PdfDocumentItem;
   onOpenPdf: (doc: PdfDocumentItem) => void;
 }) {
-  const [showAllPages, setShowAllPages] = useState(false);
-  const hasMultipleImages = (doc.previewImages?.length ?? 0) > 1;
-  const hasMultiplePages = hasMultipleImages || (doc.totalPages ?? 1) > 1;
-
   return (
     <article className="flex flex-col justify-between gap-3 rounded-[1.75rem] border-[1.5px] border-ink/25 bg-card p-5 transition-colors hover:border-ink/50">
       {/* Top 80% Visual Preview Frame */}
@@ -44,55 +40,11 @@ function CertificateCard({
             <iframe
               src={`${doc.url}#toolbar=0&navpanes=0&view=FitH`}
               title={`Preview sertifikat ${doc.title}`}
-              className={`w-full ${showAllPages ? "h-[460px]" : "aspect-[16/11]"}`}
+              className="aspect-[16/11] w-full"
               loading="lazy"
             />
           )}
         </div>
-
-        {/* Multi-page expandable arrow (non-grid stacked vertical preview of all pages) */}
-        {hasMultiplePages ? (
-          <div className="no-print rounded-xl border border-ink/15 bg-secondary/50 px-3 py-2">
-            <button
-              type="button"
-              onClick={() => setShowAllPages((prev) => !prev)}
-              aria-expanded={showAllPages}
-              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-foreground"
-            >
-              <span>
-                {showAllPages
-                  ? `Tutup Halaman Tambahan (${doc.totalPages} Hal)`
-                  : `Lihat Seluruh Preview Halaman (${doc.totalPages} Hal)`}
-              </span>
-              <ChevronDown
-                className={`h-4 w-4 text-petal transition-transform duration-300 ${
-                  showAllPages ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            {showAllPages && hasMultipleImages && doc.previewImages ? (
-              <div className="mt-3 flex flex-col gap-3 border-t border-ink/15 pt-3">
-                {doc.previewImages.slice(1).map((imgUrl, idx) => (
-                  <figure
-                    key={imgUrl}
-                    className="overflow-hidden rounded-xl border border-ink/15 bg-white"
-                  >
-                    <figcaption className="border-b border-ink/10 bg-card px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">
-                      Halaman {idx + 2} dari {doc.totalPages}
-                    </figcaption>
-                    <img
-                      src={imgUrl}
-                      alt={`${doc.title} halaman ${idx + 2}`}
-                      loading="lazy"
-                      className="w-full object-contain"
-                    />
-                  </figure>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
 
         {/* Concise 20% Metadata & Core Skills */}
         <div>
@@ -181,8 +133,8 @@ export function CertificatesSection({ onOpenPdf }: CertificatesSectionProps) {
             </h2>
           </div>
           <p className="max-w-sm text-xs leading-relaxed text-muted-foreground md:text-sm">
-            Pratinjau visual sertifikat dan rincian kompetensi, lengkap dengan opsi lihat seluruh
-            halaman serta tombol Lihat PDF dan Link.
+            Pratinjau visual sertifikat dan rincian kompetensi, lengkap dengan tombol Lihat PDF dan
+            Link.
           </p>
         </div>
 

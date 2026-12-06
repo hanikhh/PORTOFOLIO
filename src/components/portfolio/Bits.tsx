@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 
 import daisy from "@/assets/daisy-head.png";
-import texture from "@/assets/images/FOTO 4X6.png";
+import texture from "@/assets/images/Hanik Foto.png";
 import { PROFILE } from "@/data/portfolioData";
 
 export function Marquee() {
   const items = [
-    "S1 Teknik Informatika · UNISBA",
+    "S1 Teknik Informatika · Universitas Islam Balitar",
     "IPK 3.70 / 4.00",
     "Administrasi & Data Entry",
     "UI/UX Prototyping",
@@ -41,15 +41,15 @@ export function Marquee() {
 export function About() {
   return (
     <section id="tentang" className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-20">
-      <div className="grid items-center gap-10 md:grid-cols-[0.95fr_1.05fr]">
+      <div className="grid items-center gap-10 md:gap-8 md:grid-cols-[1.4fr_0.6fr]">
         {/* Concise 20% Text + Key Stats */}
         <div className="reveal space-y-5">
           <p className="text-xs font-semibold tracking-[0.28em] text-muted-foreground uppercase">
             About Me &amp; Career Goal
           </p>
           <h2 className="font-display text-3xl leading-[1.08] md:text-5xl">
-            Rapi di <em className="text-petal">data</em>, jelas di{" "}
-            <em className="text-petal">antarmuka</em>.
+            Mengikuti <em className="text-petal">aturan </em>dengan teliti, merancang dengan{" "}
+            <em className="text-petal">kreatif</em>.
           </h2>
           <p className="text-sm leading-relaxed text-foreground/85 md:text-base">
             {PROFILE.honestSummary} {PROFILE.careerGoal}
@@ -58,7 +58,7 @@ export function About() {
           <div className="grid grid-cols-3 gap-3 pt-2">
             {[
               ["3.70", "IPK S1 TI"],
-              ["908", "Jam MSIB ERP"],
+              ["4", "Proyek"],
               ["2", "Publikasi Ilmiah"],
             ].map(([num, label]) => (
               <div key={label} className="rounded-2xl border border-ink/20 bg-card px-4 py-4">
@@ -75,7 +75,7 @@ export function About() {
         <div className="reveal relative overflow-hidden rounded-[2rem] border-[1.5px] border-ink bg-card">
           <img
             src={texture}
-            alt="Makro kelopak bunga matahari"
+            alt="Hanik Hatul Halimah"
             width={1400}
             height={700}
             loading="lazy"
@@ -83,7 +83,7 @@ export function About() {
           />
           <div className="border-t border-ink/15 bg-card/95 px-6 py-4">
             <p className="font-display text-lg leading-snug italic md:text-xl">
-              “Terbuka belajar dari nol, teliti menjaga alur kerja tim.”
+              “Terbiasa bekerja runtut, dan selalu semangat mempelajari hal baru.”
             </p>
           </div>
         </div>
@@ -147,7 +147,7 @@ export function Contact() {
             className="spin-slow h-14 w-14 object-contain"
           />
           <div className="border border-ink/30 bg-background/85 px-4 py-2 text-xs font-medium tracking-[0.18em] text-foreground uppercase">
-            {PROFILE.city} · {time || "--:--"} WIB · Siap Wawancara
+            {PROFILE.city} · {time || "--:--"} WIB
           </div>
         </div>
 

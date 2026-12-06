@@ -288,7 +288,7 @@ function Index() {
             <div className="sticker relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-card p-6 md:p-7">
               <div className="relative z-10">
                 <span className="text-[10px] font-semibold tracking-[0.24em] text-muted-foreground uppercase">
-                  Eksplorasi Karier (Tanpa Jabatan Kaku)
+                 Fokus Bidang & Minat Peran
                 </span>
                 <h2 className="mt-3 font-display text-xl leading-snug text-foreground md:text-2xl">
                   Administrasi &amp; Data Entry · UI/UX Design · ERP Odoo
