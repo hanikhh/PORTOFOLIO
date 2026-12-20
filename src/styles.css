@@ -317,13 +317,15 @@
 
 @media print {
   @page {
-    size: A4 portrait;
-    margin: 12mm;
+    size: A4 landscape;
+    margin: 10mm;
   }
 
   body {
     background: #ffffff !important;
     color: #1a1815 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
   .no-print {
@@ -342,5 +344,9 @@
   article,
   section > div {
     break-inside: avoid;
+  }
+
+  main {
+    width: 100%;
   }
 }

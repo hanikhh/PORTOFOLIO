@@ -37,8 +37,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-  }, [error]);
+  useEffect(() => {}, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -79,8 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Hanik Hatul Halimah — Portofolio Akademik, ERP Odoo & UI/UX" },
       {
         name: "description",
-        content:
-          "Portofolio Hanik Hatul Halimah",
+        content: "Portofolio Hanik Hatul Halimah",
       },
       { name: "author", content: "Hanik Hatul Halimah" },
       {

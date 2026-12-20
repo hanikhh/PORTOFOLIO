@@ -1,0 +1,21 @@
+id_ulasan,aspek,rating,teks_ulasan,label_sentimen,prioritas_tindak_lanjut
+1,Pengiriman,5,Barang sampai lebih cepat dari estimasi dan kemasan sangat rapi.,Positif,Tidak Perlu
+2,Kualitas Produk,1,"Produk rusak saat diterima, tombol tidak berfungsi sama sekali.",Negatif,Tinggi
+3,Harga,4,Harga sepadan dengan kualitas bahan yang didapat.,Positif,Tidak Perlu
+4,Pelayanan,2,CS lambat merespons saat ditanya soal status resi.,Negatif,Sedang
+5,Pengiriman,5,Kurir ramah dan paket tiba dalam kondisi utuh.,Positif,Tidak Perlu
+6,Kualitas Produk,2,Warna agak berbeda dari foto dan jahitan kurang rapi.,Negatif,Tinggi
+7,Harga,1,Terlalu mahal untuk kualitas yang sangat standar.,Negatif,Sedang
+8,Pelayanan,5,Admin membantu proses penukaran ukuran dengan sangat cepat.,Positif,Tidak Perlu
+9,Pengiriman,3,"Pengiriman standar, sesuai jadwal estimasi.",Netral,Rendah
+10,Kualitas Produk,5,"Bahan tebal, nyaman dipakai, dan sangat memuaskan.",Positif,Tidak Perlu
+11,Pelayanan,1,Komplain belum ditanggapi setelah dua hari.,Negatif,Sedang
+12,Harga,5,Dapat promo diskon dan kualitas barang tetap bagus.,Positif,Tidak Perlu
+13,Pengiriman,2,Resi baru terupdate setelah tiga hari pesanan dibuat.,Negatif,Tinggi
+14,Kualitas Produk,4,"Fungsi berjalan baik, hanya dus sedikit penyok.",Positif,Tidak Perlu
+15,Pelayanan,4,Respon cukup ramah dan informatif.,Positif,Tidak Perlu
+16,Harga,3,"Harga biasa saja, tidak terlalu murah maupun mahal.",Netral,Rendah
+17,Pengiriman,1,Paket nyasar ke alamat lain dan terlambat seminggu.,Negatif,Tinggi
+18,Kualitas Produk,5,"Sangat bagus, sesuai ekspektasi dan awet digunakan.",Positif,Tidak Perlu
+19,Pelayanan,3,"Penanganan cukup, meski harus menunggu antrean.",Netral,Rendah
+20,Harga,2,Kurang worth it dibanding produk sejenis di toko lain.,Negatif,Sedang

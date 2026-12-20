@@ -7,12 +7,11 @@ import { PROFILE } from "@/data/portfolioData";
 
 export function Marquee() {
   const items = [
-    "S1 Teknik Informatika · Universitas Islam Balitar",
-    "IPK 3.70 / 4.00",
-    "Administrasi & Data Entry",
-    "UI/UX Prototyping",
-    "ERP Odoo 17 · MSIB 7",
-    "2 Publikasi Ilmiah",
+    "Administrasi",
+    "Data Entry",
+    "UI/UX Design",
+    "ERP Odoo",
+    "Data Scientist",
   ];
   return (
     <div className="no-print overflow-hidden border-y border-ink/20 bg-primary py-3.5">
@@ -57,8 +56,8 @@ export function About() {
 
           <div className="grid grid-cols-3 gap-3 pt-2">
             {[
-              ["3.70", "IPK S1 TI"],
-              ["4", "Proyek"],
+              ["4 Bulan", "Pengalaman"],
+              ["5", "Proyek"],
               ["2", "Publikasi Ilmiah"],
             ].map(([num, label]) => (
               <div key={label} className="rounded-2xl border border-ink/20 bg-card px-4 py-4">
@@ -180,7 +179,7 @@ export function Contact() {
         </div>
 
         <p className="mt-10 text-xs tracking-[0.16em] text-foreground/70 uppercase">
-          © {new Date().getFullYear()} {PROFILE.fullName} · {PROFILE.degree} · {PROFILE.university}
+          © {new Date().getFullYear()} · {PROFILE.fullName}
         </p>
       </div>
     </footer>

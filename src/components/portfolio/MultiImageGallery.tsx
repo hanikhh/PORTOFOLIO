@@ -1,25 +1,20 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Images } from "lucide-react";
 
-import { ManualImageSlot } from "@/components/portfolio/ManualImageSlot";
-
 export interface GalleryImageItem {
   src: string;
   caption: string;
   isPlaceholder?: boolean;
+  mediaType?: "image" | "video";
+  poster?: string;
 }
 
 interface MultiImageGalleryProps {
   images: GalleryImageItem[];
-  manualReplaceHint: string;
   altPrefix: string;
 }
 
-export function MultiImageGallery({
-  images,
-  manualReplaceHint,
-  altPrefix,
-}: MultiImageGalleryProps) {
+export function MultiImageGallery({ images, altPrefix }: MultiImageGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const pointerStartX = useRef<number | null>(null);
 
@@ -55,22 +50,51 @@ export function MultiImageGallery({
       }}
     >
       {/* Ambient blurred backdrop so portrait, square & landscape sizes all look balanced */}
-      <img
-        src={activeImage.src}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
-      />
+      {activeImage.mediaType === "video" ? (
+        activeImage.poster ? (
+          <img
+            src={activeImage.poster}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-secondary/60"
+          />
+        )
+      ) : (
+        <img
+          src={activeImage.src}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
+        />
+      )}
 
       {/* Sharp centered image preserving full aspect ratio without cropping */}
       <div className="relative flex h-full w-full items-center justify-center p-3 pb-12">
-        <img
-          src={activeImage.src}
-          alt={`${altPrefix} — ${activeImage.caption}`}
-          loading="lazy"
-          draggable={false}
-          className="max-h-full max-w-full rounded-lg object-contain shadow-sm"
-        />
+        {activeImage.mediaType === "video" ? (
+          <video
+            key={activeImage.src}
+            src={activeImage.src}
+            poster={activeImage.poster}
+            aria-label={`${altPrefix} — ${activeImage.caption}`}
+            controls
+            playsInline
+            preload="metadata"
+            className="h-full max-h-full max-w-full rounded-lg object-contain shadow-sm"
+          />
+        ) : (
+          <img
+            src={activeImage.src}
+            alt={`${altPrefix} — ${activeImage.caption}`}
+            loading="lazy"
+            draggable={false}
+            className="max-h-full max-w-full rounded-lg object-contain shadow-sm"
+          />
+        )}
       </div>
 
       {hasMultiple ? (
@@ -78,7 +102,7 @@ export function MultiImageGallery({
           <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-md border border-ink/25 bg-background/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-foreground backdrop-blur-sm">
             <Images className="h-3 w-3 text-petal" />
             <span>
-              {safeIndex + 1} / {images.length} · Geser
+              {safeIndex + 1} / {images.length}
             </span>
           </div>
           <button
@@ -110,7 +134,6 @@ export function MultiImageGallery({
         <span className="rounded-md border border-ink/20 bg-background/92 px-2.5 py-1 text-[11px] font-medium text-foreground backdrop-blur-sm">
           {activeImage.caption}
         </span>
-        {activeImage.isPlaceholder ? <ManualImageSlot label={manualReplaceHint} /> : null}
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ Pastikan Node.js dan npm sudah terpasang, lalu jalankan:
 ```bash
 git clone https://github.com/handummy/Portoaistudio.git
 cd Portoaistudio
-npm install
+npm ci
 npm run dev
 ```
 
@@ -46,9 +46,14 @@ Server pengembangan berjalan di `http://localhost:3000`.
 
 - Data profil, proyek, pendidikan, pengalaman, dan dokumen berada di
   `src/data/portfolioData.ts`.
-- Komponen halaman portofolio berada di `src/components/portfolio/`.
+- Komponen halaman portofolio berada di `src/components/portfolio/`, dengan
+  section halaman di `src/components/portfolio/sections/`.
 - Gambar yang diimpor oleh aplikasi berada di `src/assets/`.
-- Dokumen yang dilayani sebagai berkas statis berada di `public/assets/file/`.
+- Berkas statis tiap bagian berada di `public/assets/sections/<bagian>/`, dengan
+  dokumen dan pratinjau pada subfolder sesuai jenisnya.
+- Aset proyek dikelompokkan langsung berdasarkan slug proyek di
+  `public/assets/sections/projects/<nama-proyek>/`.
 
-Pastikan dokumen yang ditambahkan ke folder publik memang siap dibagikan secara
-publik.
+Semua berkas di `public/` dapat diakses melalui URL dan ikut dipublikasikan saat
+deployment. Pastikan hanya berkas yang memang boleh dibagikan secara publik yang
+disimpan di sana; jangan masukkan dokumen internal atau data klien.

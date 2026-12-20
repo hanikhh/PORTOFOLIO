@@ -16,14 +16,7 @@ import pptLogo from "@/assets/images/skills/microsoft-powerpoint.svg";
 import excelLogo from "@/assets/images/skills/microsoft-excel.svg";
 import canvaLogo from "@/assets/images/skills/canva.png";
 import mysqlLogo from "@/assets/images/skills/mysql.svg";
-import knimeLogo from "@/assets/images/skills/knime.svg";
-import batikImg from "@/assets/images/batik_ecommerce_mockup_1796360084693.jpg";
-import erpImg from "@/assets/images/erp_odoo_mockup_1796360085344.jpg";
-import gogoalsImg from "@/assets/images/gogoals_mobile_mockup_1796360085629.jpg";
-import konveksiImg from "@/assets/images/konveksi_web_mockup_1796360084777.jpg";
-import sapasehatImg from "@/assets/images/sapasehat_mobile_mockup_1796360084692.jpg";
-import { execFile } from "child_process";
-
+import pythonLogo from "@/assets/images/skills/python.svg";
 export interface PdfDocumentItem {
   id: string;
   title: string;
@@ -37,6 +30,7 @@ export interface PdfDocumentItem {
   summary: string;
   url: string;
   previewImages?: string[];
+  previewOnly?: boolean;
   usePdfEmbedPreview?: boolean;
   totalPages?: number;
 }
@@ -48,12 +42,12 @@ export interface CareerExploration {
   headline: string;
   summary: string;
   readinessNote: string;
-  activities: string[];
+  activities: { title: string; detail?: string }[];
   accent: string;
 }
 
 export interface ToolShowcaseItem {
-  id: "odoo" | "figma" | "drawio" | "word" | "ppt" | "excel" | "canva" | "mysql" | "knime";
+  id: "odoo" | "figma" | "drawio" | "word" | "ppt" | "excel" | "canva" | "mysql" | "python";
   name: string;
   level: string;
   proof: string;
@@ -75,12 +69,16 @@ export interface GalleryImageEntry {
   src: string;
   caption: string;
   isPlaceholder?: boolean;
+  mediaType?: "image" | "video";
+  poster?: string;
 }
 
 export interface ExperiencePerMateriSlot {
   id: string;
   slotLabel: string;
+  date: string;
   title: string;
+  certificateNumber: string;
   previewImage?: string;
   pdfUrl?: string;
 }
@@ -90,13 +88,14 @@ export interface ExperienceItem {
   index: string;
   badge: string;
   title: string;
+  roleTitle?: string;
   programName: string;
   period: string;
-  manualReplaceHint: string;
-  galleryImages: GalleryImageEntry[];
-  problem: string;
-  solution: string;
-  result: string;
+  durationHours?: number;
+  creditUnits?: number;
+  organizationLabels?: string[];
+  workflowSteps?: string[];
+  conceptualModules?: string[];
   kemendikbudDocId?: string;
   mitraDocId?: string;
   perMateriSlots: ExperiencePerMateriSlot[];
@@ -126,9 +125,11 @@ export interface FlagshipProject {
   title: string;
   subtitle: string;
   contextLabel: string;
-  kind: "figma" | "konveksi" | "batik";
+  kind: "figma" | "konveksi" | "batik" | "data-science";
+  doi?: string;
+  githubUrl?: string;
   externalUrl?: { label: string; href: string };
-  manualReplaceHint: string;
+  figmaUrl?: string;
   galleryImages: GalleryImageEntry[];
   resultGallery: GalleryImageEntry[];
   honestNote?: string;
@@ -142,10 +143,16 @@ export interface FlagshipProject {
     learning: string;
     metrics: { label: string; value: string }[];
   };
+  validationTable?: {
+    headers: string[];
+    rows: string[][];
+  };
   documents: { label: string; docId: string }[];
+  resources?: { label: string; type: "Python" | "CSV" | "PDF"; href: string }[];
 }
 
 export const PROFILE = {
+  fullName: "Hanik Hatul Halimah",
   degree: "S1 Teknik Informatika",
   birthDate: "2003-10-02",
   birthDateLabel: "2 Oktober 2003",
@@ -160,7 +167,7 @@ export const PROFILE = {
   linkedinUrl: "https://linkedin.com/in/hanik-hatul-halimah",
   targetAreas: ["Administrasi & Data Entry", "UI/UX Design", "ERP Odoo (Dokumentasi & Analisis)"],
   honestSummary:
-    "Saya nyaman bekerja dalam alur yang terstruktur dan jelas aturannya. Namun, tetap senang menghadirkan pendekatan yang kreatif saat menata tampilan maupun alur informasi. Pengalaman saya meliputi pengelolaan data, dokumentasi dan pengujian alur ERP Odoo 17, analisis data dasar, serta pembuatan rancangan antarmuka web dan aplikasi. Saya terbuka untuk berbagai peran di bidang administrasi dan pengelolaan data, operasional sistem ERP, maupun UI/UX design. Saya juga siap menyesuaikan diri dengan kebutuhan kerja tim.",
+    "Saya nyaman bekerja dalam alur yang terstruktur dan jelas aturannya. Namun, tetap senang menghadirkan pendekatan yang kreatif saat menata tampilan maupun alur informasi. Pengalaman saya meliputi pengelolaan data, dokumentasi dan pengujian alur ERP Odoo 17, analisis data dasar, pengolahan data, serta pembuatan rancangan antarmuka web dan aplikasi. Saya terbuka untuk berbagai peran di bidang administrasi, data entry, sistem ERP, UI/UX design, maupun pengolahan data. Saya juga siap menyesuaikan diri dengan kebutuhan kerja tim.",
 };
 
 export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
@@ -168,112 +175,31 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     id: "cvHanik",
     title: "Curriculum Vitae — Hanik Hatul Halimah",
     shortLabel: "CV Hanik",
+    issuer: "Hanik Hatul Halimah",
     date: "2026",
     durationOrScore: "1 Halaman PDF",
-    coreSkills: ["ERP Odoo 17", "Data Management & Analytics", "UI/UX Design"],
-    summary: "Lulusan Teknik Informatika berpengalaman di ERP Odoo 17, dokumentasi sistem, data dasar, dan desain antarmuka.",
-    url: "/assets/file/CV_-_Hanik_Hatul_Halimah.pdf",
-    usePdfEmbedPreview: true,
-    totalPages: 1,
-  },
-  dokumenPendukung: {
-    id: "dokumenPendukung",
-    title: "Dokumen Pendukung — Transkrip, Nilai MSIB & Sertifikat",
-    shortLabel: "Dokumen Pendukung",
-    issuer: "UNISBA & Mitra",
-    date: "2024–2026",
-    durationOrScore: "IPK 3.70 · 144 SKS",
     category: "Dokumen Utama",
-    coreSkills: ["Transkrip S1 TI", "Rekap Nilai MSIB 7", "Lampiran Sertifikat"],
-    summary: "Bundel transkrip akademik, nilai kompetensi MSIB Batch 7, dan sertifikat.",
-    url: "/assets/file/Dokumen_Pendukung_-_Hanik_Hatul_Halimah_8ba59325.pdf",
+    coreSkills: ["ERP Odoo 17", "Data Management & Analytics", "UI/UX Design"],
+    summary:
+      "Lulusan Teknik Informatika berpengalaman di ERP Odoo 17, dokumentasi sistem, data dasar, dan desain antarmuka.",
+    url: "/assets/sections/profile/files/CV%20-%20Hanik%20Hatul%20Halimah.pdf",
     usePdfEmbedPreview: true,
-    totalPages: 12,
-  },
-  skripsi: {
-    id: "skripsi",
-    title: "Skripsi — E-Commerce Batik Djojo Koesoemo Blitar",
-    shortLabel: "Skripsi",
-    issuer: "Universitas Islam Balitar",
-    date: "Jul 2026",
-    durationOrScore: "UAT 91,78% · Black Box 90,44%",
-    category: "Akademik & Seminar",
-    coreSkills: ["Agile Scrum", "React + NestJS + MySQL", "Hotspot & Audio", "UAT n=30"],
-    summary: "Laporan tugas akhir platform e-commerce & reservasi kelas membatik.",
-    url: "/assets/file/SKRIPSI_-_Hanik_Hatul_Halimah_8039cf94.pdf",
-    previewImages: ["/assets/previews/skripsi_p1.png"],
-  },
-  artikelInotek: {
-    id: "artikelInotek",
-    title: "Artikel SEMNAS INOTEK X 2026 — Batik Djojo Koesoemo",
-    shortLabel: "Jurnal INOTEK",
-    issuer: "UN PGRI Kediri & UTHM",
-    date: "2026",
-    credentialCode: "Paper-78 · Hal. 2478–2487",
-    durationOrScore: "ISSN 2580-3336",
-    category: "Akademik & Seminar",
-    coreSkills: ["Penulisan Ilmiah", "Metode Agile", "UAT 91,78%"],
-    summary: "Artikel prosiding nasional e-commerce Batik Djojo Koesoemo Blitar.",
-    url: "/assets/file/2478-2487_-_Rancang_Bangun_Sistem_E-Commerce_Batik_Djojo_Koesoemo_Blitar_dengan_Pendekatan_Digital_Storytelling_Menggunakan_Metode_Agile_9f40e793.pdf",
-    previewImages: ["/assets/previews/artikel_inotek_p1.png"],
-  },
-  loaInotek: {
-    id: "loaInotek",
-    title: "LOA Prosiding SEMNAS INOTEK X 2026",
-    shortLabel: "LOA INOTEK",
-    issuer: "SEMNAS INOTEK X",
-    date: "30 Jun 2026",
-    credentialCode: "#LOA/2026/P78",
-    durationOrScore: "Accepted",
-    category: "Akademik & Seminar",
-    coreSkills: ["Publikasi Nasional", "Peer-Review"],
-    summary: "Surat penerimaan resmi naskah Paper-78 pada SEMNAS INOTEK X 2026.",
-    url: "/assets/file/LOA_PROSIDING_-_HANIK_HATUL_HALIMAH_b3f6bdad.pdf",
-    previewImages: ["/assets/previews/loa_inotek_p1.png"],
     totalPages: 1,
   },
   sertifInotek: {
     id: "sertifInotek",
-    title: "Sertifikat Pemakalah — SEMNAS INOTEK X 2026",
+    title: "SEMNAS INOTEK X 2026",
     shortLabel: "Sertif Pemakalah",
     issuer: "UN PGRI Kediri & UTHM",
     date: "08 Jul 2026",
     credentialCode: "159/FTIK-UN PGRI KD/INOTEK/PMKL/2026",
-    durationOrScore: "Pemakalah Nasional",
     category: "Akademik & Seminar",
     coreSkills: ["Presentasi Riset", "Komunikasi Ilmiah"],
     summary: "Penghargaan pemakalah Seminar Nasional Inovasi Teknologi 2026.",
-    url: "/assets/file/Sertifikat-Hanik_Hatul_Halimah-159_FTIK-UN_PGRI_Kd_INOTEK_PMKL_2026_a0ac8ef5.pdf",
-    previewImages: ["/assets/previews/sertif_inotek_p1.png"],
-    totalPages: 1,
-  },
-  artikelJati: {
-    id: "artikelJati",
-    title: "Artikel Jurnal JATI Vol. 8 No. 3 — Agung Konveksi",
-    shortLabel: "Jurnal JATI",
-    issuer: "JATI ITN Malang",
-    date: "Jun 2024",
-    credentialCode: "Hal. 3380–3386",
-    durationOrScore: "e-ISSN 2598-828X",
-    category: "Akademik & Seminar",
-    coreSkills: ["Flowchart & DAD", "MySQL 5 Tabel", "Black Box 7/7"],
-    summary: "Jurnal perancangan web pemesanan kaos custom di Agung Konveksi Blitar.",
-    url: "/assets/file/9681-Article_Text-37101-1-10-20240506_0f2f5050.pdf",
-    previewImages: ["/assets/previews/artikel_jati_p1.png"],
-  },
-  loaJati: {
-    id: "loaJati",
-    title: "LOA Jurnal JATI ITN Malang 2024",
-    shortLabel: "LOA JATI",
-    issuer: "Redaksi JATI ITN Malang",
-    date: "24 Apr 2024",
-    credentialCode: "ITN.1123/IV/JATI/2024",
-    durationOrScore: "Vol. 8 No. 3",
-    category: "Akademik & Seminar",
-    coreSkills: ["Publikasi Jurnal", "Dokumentasi Sistem"],
-    summary: "Surat penerimaan publikasi Jurnal JATI Volume 8 Nomor 3.",
-    url: "/assets/file/LOA_8b748dae.pdf",
-    previewImages: ["/assets/previews/loa_jati_p1.png"],
+    url: "/assets/sections/projects/batikdjojo/Sertifikat-Hanik_Hatul_Halimah-159_FTIK-UN%20PGRI%20Kd_INOTEK_PMKL_2026.pdf",
+    previewImages: [
+      "/assets/sections/projects/batikdjojo/Sertifikat-Hanik_Hatul_Halimah-159_FTIK-UN%20PGRI%20Kd_INOTEK_PMKL_2026_page-0001.jpg",
+    ],
     totalPages: 1,
   },
   msibFinal: {
@@ -283,17 +209,16 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     issuer: "PT Ctech ERP Indonesia",
     date: "Des 2024",
     credentialCode: "ID 10494997",
-    durationOrScore: "Nilai 89–100 (10 Kompetensi)",
     category: "MSIB & ERP",
-    coreSkills: ["Odoo 17 BoM/MO", "GAP & Blueprint", "UAT 40 Butir", "KNIME"],
-    summary: "Sertifikat kelulusan resmi dari mitra industri plus 4 halaman penilaian per materi.",
-    url: "/assets/file/cb94d658-62b6-4190-bd3d-7b052bc2682c-Hanik_Hatul_Halimah_-_CTECH_FINAL_Sertifikat-MSIB-7..pptx_9f9b81f6.pdf",
+    coreSkills: ["Odoo 17 BoM/MO", "GAP & Blueprint", "UAT 40 Butir"],
+    summary: "Sertifikat kelulusan resmi dari mitra industri.",
+    url: "/assets/sections/experience/files/cb94d658-62b6-4190-bd3d-7b052bc2682c-Hanik_Hatul_Halimah_-_CTECH_FINAL_Sertifikat-MSIB-7..pptx_9f9b81f6.pdf",
     previewImages: [
-      "/assets/previews/msib_ctech_p1.png",
-      "/assets/previews/msib_ctech_p2.png",
-      "/assets/previews/msib_ctech_p3.png",
-      "/assets/previews/msib_ctech_p4.png",
-      "/assets/previews/msib_ctech_p5.png",
+      "/assets/sections/experience/previews/msib_ctech_p1.png",
+      "/assets/sections/experience/previews/msib_ctech_p2.png",
+      "/assets/sections/experience/previews/msib_ctech_p3.png",
+      "/assets/sections/experience/previews/msib_ctech_p4.png",
+      "/assets/sections/experience/previews/msib_ctech_p5.png",
     ],
     totalPages: 5,
   },
@@ -308,61 +233,9 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     category: "MSIB & ERP",
     coreSkills: ["Studi Independen Nasional", "Disiplin 908 Jam", "Kolaborasi Lintas Kampus"],
     summary: "Sertifikat kepesertaan resmi dari Pusat Kampus Merdeka Kemendikbudristek.",
-    url: "/assets/file/1735537225025_9a2325d1.pdf",
-    previewImages: ["/assets/previews/msib_kemendikbud_p1.png"],
+    url: "/assets/sections/experience/files/1735537225025_9a2325d1.pdf",
+    previewImages: ["/assets/sections/experience/previews/msib_kemendikbud_p1.png"],
     totalPages: 1,
-  },
-  msibLearningPath: {
-    id: "msibLearningPath",
-    title: "Silabus Learning Path — Ctech ERP MSIB Batch 7",
-    shortLabel: "Learning Path MSIB",
-    issuer: "PT Ctech ERP Indonesia",
-    date: "2024",
-    durationOrScore: "4.380 JP Silabus",
-    category: "MSIB & ERP",
-    coreSkills: ["ERP-APSI", "Odoo SOL/SOO/SOD", "Diagram & DB"],
-    summary: "Silabus kompetensi teknis implementasi Odoo, sistem & data science.",
-    url: "/assets/file/_Ctech__Learning_Path_MSIB_Batch_7_ef0d39cb.pdf",
-    previewImages: ["/assets/previews/msib_lp_p1.png"],
-  },
-  msibLaporan: {
-    id: "msibLaporan",
-    title: "Laporan Akhir MSIB 7 — Implementasi PT EcoBumi",
-    shortLabel: "Laporan Akhir MSIB",
-    issuer: "PT Ctech ERP & UNISBA",
-    date: "Des 2024",
-    durationOrScore: "40 Butir UAT",
-    category: "MSIB & ERP",
-    coreSkills: ["Fishbone & BPMN", "CoA & Master Data", "Manual Book"],
-    summary: "Dokumentasi lengkap konfigurasi Odoo 17 Green Manufacturer & KNIME.",
-    url: "/assets/file/Laporan_Akhir_merged_e9ea1ad5.pdf",
-    usePdfEmbedPreview: true,
-  },
-  sapasehat: {
-    id: "sapasehat",
-    title: "Prototipe UI Mobile Figma — SapaSehat",
-    shortLabel: "Figma SapaSehat",
-    issuer: "Eksplorasi Figma",
-    date: "2024",
-    durationOrScore: "26 Layar Mobile",
-    category: "Dokumen Utama",
-    coreSkills: ["Alur Telemedisin", "Pengingat Obat", "26 Layar Mobile"],
-    summary: "26 layar prototipe konsultasi kesehatan & pengingat obat di Figma.",
-    url: "/assets/file/SapaSehat_compressed_92504986.pdf",
-    previewImages: ["/assets/previews/sapasehat_p8.png"],
-  },
-  gogoals: {
-    id: "gogoals",
-    title: "Prototipe UI Mobile Figma — GoGoals",
-    shortLabel: "Figma GoGoals",
-    issuer: "Eksplorasi Figma",
-    date: "2024",
-    durationOrScore: "15 Layar Mobile",
-    category: "Dokumen Utama",
-    coreSkills: ["Donut Progres 70%", "Tabungan Grup", "15 Layar Mobile"],
-    summary: "15 layar prototipe tabungan kolaboratif GoGoals di Figma.",
-    url: "/assets/file/GoGoals_c0d473df.pdf",
-    previewImages: ["/assets/previews/gogoals_p2.png"],
   },
   dicodingAi: {
     id: "dicodingAi",
@@ -371,12 +244,14 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     issuer: "Dicoding Indonesia",
     date: "08 Jun 2024",
     credentialCode: "GRX5O39ORP0M",
-    durationOrScore: "10 Jam · 2 Halaman",
-    category: "Dicoding",
-    coreSkills: ["Taksonomi AI & ML", "Kualitas Data", "Etika AI"],
+    category: "AI",
+    coreSkills: ["Konsep AI", "Data Readiness", "Dasar Machine Learning dan Deep Learning"],
     summary: "Dasar kecerdasan buatan, alur persiapan data, dan pemanfaatan industri.",
-    url: "/assets/file/sertifikat_course_653_4070132_080624141424_19957dcd.pdf",
-    previewImages: ["/assets/previews/dicoding_ai_p1.png", "/assets/previews/dicoding_ai_p2.png"],
+    url: "/assets/sections/certificates/files/sertifikat_course_653_4070132_080624141424_19957dcd.pdf",
+    previewImages: [
+      "/assets/sections/certificates/previews/dicoding_ai_p1.png",
+      "/assets/sections/certificates/previews/dicoding_ai_p2.png",
+    ],
     totalPages: 2,
   },
   dicodingVisualisasi: {
@@ -386,12 +261,14 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     issuer: "Dicoding Indonesia",
     date: "14 Jul 2024",
     credentialCode: "4EXGQOM69ZRL",
-    durationOrScore: "16 Jam · 2 Halaman",
-    category: "Dicoding",
-    coreSkills: ["Grafik Bebas Bias", "Prinsip Gestalt", "Google Sheets Data"],
+    category: "Data",
+    coreSkills: ["Persiapan Data", "Prinsip Gestalt", "Google Sheets"],
     summary: "Mengubah data mentah menjadi grafik laporan yang jelas dan efektif.",
-    url: "/assets/file/sertifikat_course_177_4070132_140724225626_12a05f30.pdf",
-    previewImages: ["/assets/previews/dicoding_vis_p1.png", "/assets/previews/dicoding_vis_p2.png"],
+    url: "/assets/sections/certificates/files/sertifikat_course_177_4070132_140724225626_12a05f30.pdf",
+    previewImages: [
+      "/assets/sections/certificates/previews/dicoding_vis_p1.png",
+      "/assets/sections/certificates/previews/dicoding_vis_p2.png",
+    ],
     totalPages: 2,
   },
   dicodingSql: {
@@ -401,15 +278,14 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     issuer: "Dicoding Indonesia",
     date: "16 Jul 2024",
     credentialCode: "MRZMEOG6NPYQ",
-    durationOrScore: "11 Jam · 3 Halaman",
-    category: "Dicoding",
-    coreSkills: ["RDBMS & DDL/DML", "SELECT & JOIN", "Agregasi Data"],
+    category: "Data",
+    coreSkills: ["RDBMS", "DDL/DML & Schema", "Constraints & Keys", "Basic Query"],
     summary: "Ekstraksi, penyaringan, dan pengelolaan data pada basis data relasional.",
-    url: "/assets/file/sertifikat_course_600_4070132_160724205349_7f056705.pdf",
+    url: "/assets/sections/certificates/files/sertifikat_course_600_4070132_160724205349_7f056705.pdf",
     previewImages: [
-      "/assets/previews/dicoding_sql_p1.png",
-      "/assets/previews/dicoding_sql_p2.png",
-      "/assets/previews/dicoding_sql_p3.png",
+      "/assets/sections/certificates/previews/dicoding_sql_p1.png",
+      "/assets/sections/certificates/previews/dicoding_sql_p2.png",
+      "/assets/sections/certificates/previews/dicoding_sql_p3.png",
     ],
     totalPages: 3,
   },
@@ -420,15 +296,14 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     issuer: "Dicoding Indonesia",
     date: "21 Jul 2024",
     credentialCode: "MRZMEO89RPYQ",
-    durationOrScore: "35 Jam · 3 Halaman",
-    category: "Dicoding",
-    coreSkills: ["List & Dictionary", "Fungsi & OOP", "Unit Testing"],
+    category: "Pemrograman",
+    coreSkills: ["Struktur Data & Matriks", "Control Flow", "Fungsi & OOP"],
     summary: "Sintaks dasar Python, struktur data, modularisasi fungsi, & pengujian.",
-    url: "/assets/file/sertifikat_course_86_4070132_210724094320_9edbd27f.pdf",
+    url: "/assets/sections/certificates/files/sertifikat_course_86_4070132_210724094320_9edbd27f.pdf",
     previewImages: [
-      "/assets/previews/dicoding_py_p1.png",
-      "/assets/previews/dicoding_py_p2.png",
-      "/assets/previews/dicoding_py_p3.png",
+      "/assets/sections/certificates/previews/dicoding_py_p1.png",
+      "/assets/sections/certificates/previews/dicoding_py_p2.png",
+      "/assets/sections/certificates/previews/dicoding_py_p3.png",
     ],
     totalPages: 3,
   },
@@ -438,13 +313,12 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     shortLabel: "MySkill: English",
     issuer: "MySkill.id",
     date: "30 Mar 2023",
-    credentialCode: "MS-30/3/2023",
-    durationOrScore: "E-Learning",
-    category: "Data & Bahasa",
-    coreSkills: ["Part of Speech", "Tata Bahasa Dasar", "Struktur Kalimat"],
+    credentialCode: "MS-30/3/2023-1dKtBtnaU7gHOqfypR0U",
+    category: "Bahasa",
+    coreSkills: ["Part of Speech", "Kelas Kata", "Struktur Kalimat Dasar"],
     summary: "Pelatihan dasar tata bahasa Inggris tertulis.",
-    url: "/assets/file/4AMIEZrLC1VC1IDLppiCNZYKl313-1dKtBtnaU7gHOqfypR0U_64b5ad14.pdf",
-    previewImages: ["/assets/previews/myskill_en_p1.png"],
+    url: "/assets/sections/certificates/files/4AMIEZrLC1VC1IDLppiCNZYKl313-1dKtBtnaU7gHOqfypR0U_64b5ad14.pdf",
+    previewImages: ["/assets/sections/certificates/previews/myskill_en_p1.png"],
     totalPages: 1,
   },
   toefl: {
@@ -454,12 +328,11 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     issuer: "Bahasa Inggris Net",
     date: "06 Jul 2026",
     credentialCode: "EI/26/00295",
-    durationOrScore: "Skor 560 (L:55·S:60·R:53)",
-    category: "Data & Bahasa",
+    category: "Bahasa",
     coreSkills: ["Listening (55)", "Structure (60)", "Reading Teknis (53)"],
     summary: "Pemahaman dokumentasi teknis dan literatur berbahasa Inggris.",
-    url: "/assets/file/Hanik_Hatul_Halimah_647adc5c.pdf",
-    previewImages: ["/assets/previews/toefl_560_p1.png"],
+    url: "/assets/sections/certificates/files/Hanik_Hatul_Halimah_647adc5c.pdf",
+    previewImages: ["/assets/sections/certificates/previews/toefl_560_p1.png"],
     totalPages: 1,
   },
   komdigiDataScience: {
@@ -468,65 +341,176 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     shortLabel: "Kemkomdigi: Data Science",
     issuer: "DTS · Kemkomdigi",
     date: "03 Des 2026",
-    credentialCode: "2299818850-49518",
+    credentialCode: "2299818850-49518/MS/BLSDM.Komdigi/2026",
     durationOrScore: "1 JP · 2 Halaman",
-    category: "Data & Bahasa",
-    coreSkills: ["Siklus Data Science", "Analisis Masalah", "Sektor Bisnis"],
-    summary: "Pemetaan masalah bisnis berbasis pengolahan data lintas sektor.",
-    url: "/assets/file/Sertifikat_HANIK_HATUL_HALIMAH_Pengenalan_Data_Science_dan_Pemanfaatannya_di_Berbagai_Sektor_80e751ef.pdf",
-    previewImages: ["/assets/previews/komdigi_ds_p1.png", "/assets/previews/komdigi_ds_p2.png"],
+    category: "Data",
+    coreSkills: ["Konsep Data Science", "Peran Data Scientist", "Data Science vs Analytics", "Pemanfaatan Lintas Sektor"],    summary: "Pemetaan masalah bisnis berbasis pengolahan data lintas sektor.",
+    url: "/assets/sections/certificates/files/Sertifikat_HANIK_HATUL_HALIMAH_Pengenalan_Data_Science_dan_Pemanfaatannya_di_Berbagai_Sektor_80e751ef.pdf",
+    previewImages: [
+      "/assets/sections/certificates/previews/komdigi_ds_p1.png",
+      "/assets/sections/certificates/previews/komdigi_ds_p2.png",
+    ],
     totalPages: 2,
+  },
+  associateDataScientist: {
+    id: "associateDataScientist",
+    title: "Associate Data Scientist + Python - Nasional",
+    shortLabel: "Associate Data Scientist",
+    issuer: "Sertifikat Nasional",
+    date: "09 Feb - 31 Des 2026",
+    category: "Data & Bahasa",
+    coreSkills: ["Data Science", "Python"],
+    summary: "Sertifikat Associate Data Scientist + Python.",
+    url: "/assets/sections/projects/datascience/Sertifikat_HANIK%20HATUL%20HALIMAH_Associate%20Data%20Scientist%20%2B%20Python%20-%20Nasional.pdf",
+    credentialCode: "21211993840-12847/DTA/BLSDM.Komdigi/2026",
+    previewImages: [
+      "/assets/sections/projects/datascience/Sertif.jpg",
+    ],
+    totalPages: 1,
+    usePdfEmbedPreview: true,
   },
 };
 
 export const CAREER_EXPLORATIONS: CareerExploration[] = [
   {
     key: "admin",
-    label: "Administrasi & Data Entry",
-    tag: "Ketelitian",
-    headline: "Menjaga akurasi input data, arsip, & dokumen operasional.",
+    label: "Administrasi",
+    tag: "Ketertiban Dokumen",
+    headline: "Menata arsip, jadwal, dan dokumen kerja secara runtut.",
     summary:
-      "Terbiasa menyusun System Blueprint, Master Data, & 40 butir UAT dengan teliti. Excel masih tingkat dasar dan siap dilatih cepat.",
-    readinessNote: "Excel masih dasar · Rapi pada Word, validasi data & SQL dasar.",
+      "Terbiasa menyusun dokumentasi terstruktur, laporan kegiatan, dan pencatatan alur kerja selama studi independen maupun penyusunan proyek akademik.",
+    readinessNote: "Rapi di Word dan dokumen · Terbiasa menyusun laporan serta panduan kerja",
     activities: [
-      "Validasi Master Data",
-      "Penyusunan SOP & Laporan",
-      "UAT & Pencatatan Rapi",
-      "Diagram Proses Draw.io",
+      {
+        title: "Penyusunan Dokumen",
+        detail: "Menyusun laporan, ringkasan progres, dan dokumen pendukung secara rapi.",
+      },
+      { 
+        title: "Manual Book dan Panduan",
+        detail: "Menulis panduan langkah penggunaan sistem beserta skenario pemakaiannya.",
+      },
+      { 
+        title: "Pencatatan dan Arsip",
+        detail: "Mengelola berkas serta catatan alur kerja agar mudah ditelusuri kembali.",
+      },
+      { 
+        title: "Koordinasi Tim",
+        detail: "Berkomunikasi dan menyelaraskan jadwal tugas bersama rekan tim maupun mentor.",
+      },
     ],
     accent: "oklch(0.82 0.16 88)",
   },
   {
-    key: "uiux",
-    label: "UI/UX Design",
-    tag: "Prototyping",
-    headline: "Menyusun alur layar mobile yang rapi memakai komponen Figma.",
+    key: "data entry",
+    label: "Data Entry",
+    tag: "Ketelitian Data",
+    headline: "Menjaga kerapian input, struktur, dan validasi data.",
     summary:
-      "Merangkai prototipe SapaSehat (26 layar) & GoGoals (15 layar) di Figma memakai aset UI gratis; siap mendalami riset UX.",
-    readinessNote: "Memakai aset gratis Figma · Fokus kejelasan alur antarmuka.",
+      "Berpengalaman menyiapkan dan merapikan master data serta catatan transaksi pada latihan sistem dan proyek dengan pemahaman dasar pada spreadsheet dan basis data.",
+    readinessNote: "Excel dasar · SQL dasar · Fokus pada akurasi input dan pengecekan data",
     activities: [
-      "Prototipe 26 & 15 Layar",
-      "Studi Kasus Terstruktur",
-      "Uji Pengguna UAT (n=30)",
-      "Visualisasi Canva & Figma",
+      {
+        title: "Penyiapan Master Data",
+        detail: "Menyusun dan mengecek kelengkapan data induk seperti produk, komponen, atau pusat kerja.",
+      },
+      { 
+        title: "Pengecekan Konsistensi",
+        detail: "Memeriksa kesesuaian format, status, dan kelengkapan data sebelum digunakan.",
+      },
+      { 
+        title: "Struktur Tabel dan Data",
+        detail: "Memahami organisasi kolom, relasi tabel, dan pengambilan data dasar dengan SQL.",
+      },
+      { 
+        title: "Rekap dan Tabel",
+        detail: "Merapikan tabel data serta rekap sederhana untuk keperluan pelaporan.",
+      },
     ],
-    accent: "oklch(0.72 0.17 62)",
+    accent: "oklch(0.82 0.16 88)",
   },
   {
-    key: "erp",
-    label: "ERP Odoo (Analisis)",
-    tag: "MSIB 7",
+    key: "erp odoo",
+    label: "ERP Odoo",
+    tag: "Implementasi Sistem",
     headline: "Memetakan alur bisnis & dokumen implementasi Odoo 17.",
     summary:
-      "Fokus 908 jam MSIB Batch 7 pada modul Odoo 17 (Manufacturing, Purchase, Inventory), GAP Analysis, & System Blueprint.",
-    readinessNote: "Pengalaman ERP spesifik di Odoo 17 (studi kasus EcoBumi).",
+      "Mempelajari dan mempraktikkan alur modul ERP Odoo 17 melalui studi independen yang mencakup analisis kebutuhan, pemodelan proses, pengujian, dan dokumentasi fungsional.",
+    readinessNote: "Odoo 17 · System Blueprint, GAP Analysis, BPMN, dan UAT",
     activities: [
-      "Odoo 17 (BoM, WC, MO)",
-      "GAP Analysis (Fishbone)",
-      "System Blueprint & Manual",
-      "Alur Data KNIME Dasar",
+      {
+        title: "System Blueprint",
+        detail: "Menyusun rancangan alur proses bisnis dan kebutuhan sistem pada skenario Odoo.",
+      },
+      { 
+        title: "GAP Analysis",
+        detail: "Mengidentifikasi perbedaan antara proses berjalan dan kebutuhan sistem menggunakan diagram pendukung.",
+      },
+      { 
+        title: "Alur Modul dan Proses",
+        detail: "Memahami keterkaitan alur operasional seperti penjualan, pembelian, persediaan, dan manufaktur.",
+      },
+      { 
+        title: "Pengujian UAT",
+        detail: "Menyusun skenario dan memeriksa kesesuaian alur sistem dengan kebutuhan pengguna.",
+      },
     ],
-    accent: "oklch(0.5 0.07 130)",
+    accent: "oklch(0.82 0.16 88)",
+  },
+  {
+    key: "uiux design",
+    label: "UI/UX Design",
+    tag: "Prototyping",
+    headline: "Merancang alur halaman dan tampilan yang mudah dipahami.",
+    summary:
+      "Terbiasa menerjemahkan alur pengguna menjadi struktur layar, wireframe, dan prototipe antarmuka web maupun aplikasi berbasis kebutuhan fitur.",
+    readinessNote: "Figma · Alur navigasi dan tata letak antarmuka",
+    activities: [
+      {
+        title: "Alur Pengguna",
+        detail: "Menyusun urutan langkah interaksi pengguna dari halaman awal hingga penyelesaian tugas.",
+      },
+      { 
+        title: "Wireframe dan Tata Letak",
+        detail: "Menata struktur bagian halaman, navigasi, dan hierarki informasi agar jelas.",
+      },
+      { 
+        title: "Prototipe Interaktif",
+        detail: "Menyusun prototipe tampilan menggunakan komponen serta aset pendukung di Figma.",
+      },
+      { 
+        title: "Konsistensi Tampilan",
+        detail: "Menjaga keseragaman tipografi, jarak, dan elemen antarmuka lintas halaman.",
+      },
+    ],
+    accent: "oklch(0.82 0.16 88)",
+  },
+  {
+    key: "data science",
+    label: "Data Scientist",
+    tag: "Eksplorasi Data & Python",
+    headline: "Mengolah, membersihkan, dan memvisualisasikan data secara bertahap.",
+    summary:
+      "Mengembangkan pemahaman data science dan Python melalui pelatihan serta sertifikasi dasar, melengkapi bekal pengolahan data, dan visualisasi data.",
+    readinessNote: "Pelatihan Python dan Data Science · Dasar visualisasi data dan SQL",
+    activities: [
+      {
+        title: "Persiapan Data",
+        detail: "Mempelajari pembersihan data, penanganan nilai kosong, dan penyiapan dataset sebelum dianalisis.",
+      },
+      { 
+        title: "Dasar Python:",
+        detail: "Melatih penulisan kode Python dasar untuk mengolah dan meninjau data.",
+      },
+      { 
+        title: "Visualisasi Data",
+        detail: "Menyajikan informasi ke dalam grafik atau bagan yang jelas dan mudah dibaca.",
+      },
+      { 
+        title: "Membaca Insight Data",
+        detail: "Merangkum temuan sederhana dari data agar mudah dipahami pembaca.",
+      },
+    ],
+    accent: "oklch(0.82 0.16 88)",
   },
 ];
 
@@ -534,151 +518,200 @@ export const TOOL_SHOWCASE: ToolShowcaseItem[] = [
   {
     id: "odoo",
     name: "Odoo 17",
-    level: "Teruji di MSIB 7",
+    level: "Dasar–Menengah",
     proof:
-      "Konfigurasi modul Manufacturing (BoM, WC, MO), Purchase, Inventory, & CoA pada studi kasus PT EcoBumi.",
-    highlight: "Nilai ERP-APSI 100",
+      "Digunakan pada MSIB PT Ctech ERP Indonesia untuk simulasi modul, penyiapan master data, pengujian UAT, serta penyusunan blueprint, GAP analysis, dan manual book.",
     iconImage: odooLogo,
   },
   {
     id: "figma",
     name: "Figma",
-    level: "Dasar (Aset Gratis)",
+    level: "Menengah",
     proof:
-      "Menyusun alur prototipe mobile SapaSehat (26 layar) & GoGoals (15 layar) memakai aset UI gratis Figma.",
-    highlight: "41 Layar Mobile",
+      "Merancang wireframe, alur navigasi, dan prototipe antarmuka pengguna pada proyek web maupun aplikasi.",
     iconImage: figmaLogo,
   },
   {
     id: "drawio",
     name: "Draw.io",
-    level: "Teruji di Proyek",
+    level: "Menengah",
     proof:
-      "Membuat Flowchart, DAD Level 0–1 (Agung Konveksi), & diagram BPMN O2C/P2P (MSIB Batch 7).",
-    highlight: "Flowchart, DAD & BPMN",
+      "Membuat diagram alur proses bisnis, flowchart, dan pemetaan alur sistem.",
     iconImage: drawioLogo,
   },
   {
     id: "word",
     name: "Microsoft Word",
-    level: "Terbiasa Dipakai",
+    level: "Menengah",
     proof:
-      "Penulisan naskah Skripsi S1, System Blueprint, Manual Book Odoo, serta artikel JATI & INOTEK.",
-    highlight: "Dokumentasi Rapi",
+      "Penyusunan dokumentasi sistem, laporan, skenario pengujian, dan panduan penggunaan secara rapi.",
     iconImage: wordLogo,
   },
   {
     id: "ppt",
     name: "PowerPoint",
-    level: "Terbiasa Dipakai",
+    level: "Menengah",
     proof:
-      "Menyusun materi presentasi sidang skripsi, seminar nasional INOTEK X, & evaluasi akhir MSIB 7.",
-    highlight: "Presentasi & Deck",
+      "Menyusun materi presentasi dan paparan hasil analisis maupun progres proyek.",
     iconImage: pptLogo,
   },
   {
     id: "excel",
     name: "Microsoft Excel",
-    level: "Dasar · Aktif Belajar",
+    level: "Dasar",
     proof:
-      "Menguasai input tabel dasar; masih perlu memperdalam rumus lanjut & siap dilatih untuk pekerjaan data.",
-    highlight: "Siap Dilatih Cepat",
+      "Merapikan tabel data, rekap sederhana, dan pengolahan data dasar.",
     iconImage: excelLogo,
   },
   {
     id: "canva",
     name: "Canva",
-    level: "Terbiasa Dipakai",
+    level: "Menengah",
     proof:
       "Membuat materi visual presentasi, infografis alur sistem, & dukungan konten visual sederhana.",
-    highlight: "Visual Pendukung",
-    iconImage: canvaLogo
+    iconImage: canvaLogo,
   },
   {
     id: "mysql",
     name: "MySQL / SQL",
-    level: "Sertifikat + Proyek",
-    proof:
-      "Skema 5 tabel web Agung Konveksi, database Skripsi Batik Djojo, & lulus sertifikasi SQL Dicoding.",
-    highlight: "Dicoding SQL 11 Jam",
-    iconImage: mysqlLogo
-  },
-  {
-    id: "knime",
-    name: "KNIME Analytics",
     level: "Dasar",
     proof:
-      "Pembersihan data (data cleaning) & visualisasi alur kerja codeless pada modul Data Science MSIB 7.",
-    highlight: "Nilai 89–91 MSIB",
-    iconImage: knimeLogo
+      "Memahami struktur tabel basis data dan menyusun kueri SQL dasar.",
+    iconImage: mysqlLogo,
+  },
+  {
+    id: "python",
+    name: "Python",
+    level: "Dasar",
+    proof:
+      "Melatih dasar pemrograman dan pengolahan data.",
+    iconImage: pythonLogo,
   },
 ];
 
 export const HARD_SKILL_BUTTONS: SkillButtonItem[] = [
   {
-    id: "hs-odoo-blueprint",
-    label: "Dokumentasi ERP Odoo 17 & Blueprint",
+    id: "hs-odoo",
+    label: "Dokumentasi ERP Odoo 17",
     group: "hard",
-    level: "Teruji di MSIB 7",
+    level: "Praktik",
     proof:
-      "Menyusun System Blueprint, Master Data, & Manual Book implementasi Odoo 17 selama 908 jam.",
-    sourceDocId: "msibLaporan",
+      "Menyusun System Blueprint, skenario uji, dan panduan penggunaan modul Odoo 17 pada studi independen MSIB PT Ctech ERP Indonesia.",
   },
   {
-    id: "hs-gap-uat",
-    label: "GAP Analysis, Fishbone & UAT",
+    id: "hs-master-data",
+    label: "Pengelolaan Master Data",
     group: "hard",
-    level: "Teruji di Proyek & MSIB",
+    level: "Praktik",
     proof:
-      "Menjalankan 40 skenario UAT di PT EcoBumi serta UAT n=30 (91,78%) & 157 skenario Black Box Skripsi.",
-    sourceDocId: "skripsi",
+      "Menyiapkan, merapikan, dan mengimpor master data serta data transaksi pada latihan sistem Odoo 17.",
   },
   {
-    id: "hs-ui-flow",
-    label: "Prototipe Alur Antarmuka Mobile",
+    id: "hs-uat",
+    label: "User Acceptance Testing (UAT)",
     group: "hard",
-    level: "Dasar (Aset Gratis)",
+    level: "Praktik",
     proof:
-      "Merangkai alur layar SapaSehat (26 layar) & GoGoals (15 layar) di Figma untuk kejelasan navigasi.",
-    sourceDocId: "sapasehat",
+      "Menyusun skenario pengujian dan memeriksa kesesuaian alur sistem dengan kebutuhan pengguna.",
   },
   {
-    id: "hs-data-sql",
-    label: "Pengelolaan Data & SQL Dasar",
+    id: "hs-alur-proses",
+    label: "Pemetaan Alur Proses",
     group: "hard",
-    level: "Sertifikat + Proyek",
+    level: "Menengah",
     proof:
-      "Memahami struktur tabel relasional (5 tabel MySQL), query SELECT/JOIN (Dicoding), & Python dasar.",
-    sourceDocId: "dicodingSql",
+      "Menyusun diagram alur proses bisnis, flowchart, DAD, dan diagram UML untuk mendokumentasikan alur sistem serta proyek akademik.",
   },
   {
-    id: "hs-diagram",
-    label: "Pemetaan Alur (BPMN, DAD, Flowchart)",
+    id: "hs-prototipe",
+    label: "Prototipe Antarmuka",
     group: "hard",
-    level: "Teruji di Jurnal & MSIB",
+    level: "Menengah",
     proof:
-      "Memetakan alur bisnis O2C/P2P dan DAD Level 0–1 untuk dokumentasi web Agung Konveksi Blitar.",
-    sourceDocId: "artikelJati",
+      "Merancang wireframe, alur navigasi, dan prototipe antarmuka web maupun aplikasi di Figma pada proyek akademik dan studi kasus.",
+  },
+  {
+    id: "hs-gap-analysis",
+    label: "GAP Analysis",
+    group: "hard",
+    level: "Dasar-Menengah",
+    proof:
+      "Mengidentifikasi perbedaan antara alur proses bisnis berjalan dan kebutuhan sistem.",
+  },
+  {
+    id: "hs-fishbone",
+    label: "Fishbone Diagram",
+    group: "hard",
+    level: "Dasar-Menengah",
+    proof:
+      "Memetakan faktor penyebab masalah pada analisis proses bisnis.",
+  },
+  {
+    id: "hs-sql-dasar",
+    label: "SQL Dasar",
+    group: "hard",
+    level: "Dasar",
+    proof:
+      "Memahami struktur tabel basis data serta menyusun kueri dasar.",
+  },
+  {
+    id: "hs-visualisasi-data",
+    label: "Visualisasi Data",
+    group: "hard",
+    level: "Dasar",
+    proof:
+      "Menyajikan data ke dalam grafik atau tabel sederhana.",
+  },
+  {
+    id: "hs-python-dasar",
+    label: "Dasar Python",
+    group: "hard",
+    level: "Dasar",
+    proof:
+      "Melatih penulisan kode Python dasar dan alur pengolahan data melalui pelatihan Associate Data Scientist + Python.",
   },
 ];
 
 export const SOFT_SKILL_BUTTONS: SkillButtonItem[] = [
   {
     id: "ss-teliti",
-    label: "Ketelitian & Pencatatan Rapi",
+    label: "Ketelitian",
     group: "soft",
     level: "Terbukti",
     proof:
-      "Teruji melalui pencatatan 157 kasus uji Black Box, 40 butir UAT, dan penataan Master Data.",
+      "Terbiasa memeriksa kerapian master data, kesesuaian alur sistem, dan kelengkapan dokumen kerja maupun pengujian.",
   },
   {
-    id: "ss-kolaborasi",
-    label: "Kerja Sama Lintas Tim",
+    id: "ss-rapi",
+    label: "Pencatatan Rapi",
     group: "soft",
-    level: "Nilai 96 MSIB 7",
+    level: "Terbukti",
     proof:
-      "Berkolaborasi dalam simulasi peran divisi perusahaan selama MSIB Batch 7 dengan nilai capaian 96.",
-    sourceDocId: "msibFinal",
+      "Terbiasa menyusun dokumentasi alur proses, laporan progres, dan catatan kebutuhan sistem secara terstruktur.",
+  },
+  {
+    id: "ss-berpikir-kritis",
+    label: "Berpikir Kritis",
+    group: "soft",
+    level: "Terbukti",
+    proof:
+      "Terbiasa menelaah alur proses, mengidentifikasi kendala atau ketidaksesuaian alur sistem, dan mencari solusi yang tepat sasaran.",
+  },
+  {
+    id: "ss-kerja-sama",
+    label: "Kerja Sama Tim",
+    group: "soft",
+    level: "Terbukti",
+    proof:
+      "Terbiasa berkolaborasi dalam tim dan kelompok diskusi saat mengerjakan proyek maupun simulasi tugas bersama.",
+  },
+  {
+    id: "ss-komunikasi",
+    label: "Komunikasi Lintas Divisi",
+    group: "soft",
+    level: "Terbukti",
+    proof:
+      "Terbiasa menyelaraskan informasi, kebutuhan alur, dan pemaparan hasil kerja dengan berbagai pihak terkait.",
   },
   {
     id: "ss-waktu",
@@ -686,24 +719,31 @@ export const SOFT_SKILL_BUTTONS: SkillButtonItem[] = [
     group: "soft",
     level: "Terbukti",
     proof:
-      "Menyelesaikan 908 jam Studi Independen MSIB paralel dengan perkuliahan dan riset jurnal.",
-  },
-  {
-    id: "ss-english",
-    label: "Bahasa Inggris Teknis (TOEFL 560)",
-    group: "soft",
-    level: "Sertifikat Resmi",
-    proof:
-      "Skor TOEFL Prediction 560 (Structure 60, Reading 53, Listening 55) + kelas Basic English MySkill.",
-    sourceDocId: "toefl",
+      "Terbiasa membagi waktu dan prioritas saat menyelesaikan tenggat tugas studi independen, proyek, serta perkuliahan secara bersamaan.",
   },
   {
     id: "ss-adaptif",
-    label: "Cepat Belajar dari Nol",
+    label: "Adaptif",
     group: "soft",
-    level: "Siap Dibimbing",
+    level: "Terbukti",
     proof:
-      "Terbuka mempelajari Excel operasional, prosedur administrasi kantor, & standar desain tim.",
+      "Terbiasa menyesuaikan diri dengan alur kerja, aturan prosedur, serta kebutuhan tim yang berkembang.",
+  },
+  {
+    id: "ss-bahasa-indonesia",
+    label: "Bahasa Indonesia",
+    group: "soft",
+    level: "Utama",
+    proof:
+      "Digunakan dalam penyusunan dokumentasi, laporan, komunikasi tim, serta pemaparan materi secara jelas.",
+  },
+  {
+    id: "ss-bahasa-inggris",
+    label: "Bahasa Inggris",
+    group: "soft",
+    level: "Dasar",
+    proof:
+      "Memahami kosakata teknis, dokumentasi/materi pembelajaran dasar, serta komunikasi sederhana.",
   },
 ];
 
@@ -712,191 +752,514 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: "sapasehat-figma",
     index: "01",
     title: "SapaSehat — Aplikasi Konsultasi Kesehatan & Obat",
-    subtitle: "Desain UI Mobile Figma (26 Layar) · Studi Kasus Mandiri",
-    contextLabel: "Figma · 26 Layar Mobile",
+    subtitle: "Desain Antarmuka Mobile di Figma · Studi Kasus Mandiri",
+    contextLabel: "UI/UX DESIGN",
     kind: "figma",
-    manualReplaceHint: "Ganti Manual · Wireframe / Konsep Masalah SapaSehat",
-    honestNote: "Dibuat langsung di Figma memakai item UI gratis (belum uji usability responden).",
+    figmaUrl: "https://www.figma.com/proto/fIQRMoEzkUEyInhVA6rF4q/SapaSehat?node-id=17-60&p=f&t=EUNzsKGe0nKygnnK-1&scaling=scale-down&content-scaling=fixed&page-id=4%3A2&starting-point-node-id=6%3A29",
+    honestNote: "Dirancang di Figma dengan aset UI pendukung sebagai eksplorasi mandiri (belum melalui uji kegunaan bersama responden).",
     galleryImages: [
       {
-        src: sapasehatImg,
-        caption: "Konsep Awal & Alur Masalah SapaSehat (Placeholder)",
+        src: "/assets/sections/projects/sapasehat/Picture2.png",
+        caption: "Wireframe 1: Halaman Masuk",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/Picture5.png",
+        caption: "Wireframe 2: Halaman Beranda",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/Picture7.jpg",
+        caption: "Wireframe 3: Halaman Komunitas",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/Picture11.jpg",
+        caption: "Wireframe 4: Halaman Konsultasi",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/Picture6.jpg",
+        caption: "Wireframe 5: Halaman Pengingat Minum Obat",
         isPlaceholder: true,
       },
     ],
     resultGallery: [
-      { src: "/assets/previews/sapasehat_p8.png", caption: "Layar Hasil 1: Beranda & Misi Harian" },
-      { src: "/assets/previews/sapasehat_p9.png", caption: "Layar Hasil 2: Pengingat Minum Obat" },
-      { src: "/assets/previews/sapasehat_p2.png", caption: "Komponen: Kartu Pengingat Obat" },
-      { src: "/assets/previews/sapasehat_p3.png", caption: "Komponen: Kartu Komunitas" },
-      { src: "/assets/previews/sapasehat_p4.png", caption: "Komponen: Kartu Video Tips" },
+      {
+        src: "/assets/sections/projects/sapasehat/SapaSehat.mp4",
+        caption: "Demo Prototype",
+        mediaType: "video",
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/masuk.png",
+        caption: "Layar Hasil 1: Halaman Masuk",
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/dashboard.png",
+        caption: "Layar Hasil 2: Halaman Beranda",
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/komunitas.png",
+        caption: "Layar Hasil 3: Halaman Komunitas",
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/konsultasi.png",
+        caption: "Layar Hasil 4: Halaman Konsultasi",
+      },
+      {
+        src: "/assets/sections/projects/sapasehat/pengingatobat.png",
+        caption: "Layar Hasil 5: Halaman Pengingat Minum Obat",
+      },
     ],
     slide1: {
       problem:
-        "Pasien sering lupa jadwal dosis minum obat harian dan harus berpindah aplikasi saat ingin berkonsultasi dengan dokter.",
+        "Pengguna yang memantau kesehatan harian sering kesulitan mengelola jadwal minum obat, melihat progres aktivitas, serta meninjau riwayat konsultasi dalam satu alur aplikasi yang rapi.",
       solution:
-        "Merancang 26 layar mobile terpadu berisi Misi Harian, jadwal Pengingat Obat otomatis, Chat Dokter, dan ringkasan Riwayat Medis.",
-      tags: ["26 Layar Figma", "Pengingat Obat", "Misi Harian", "Chat Dokter"],
+        "Menyusun wireframe di Balsamiq dan merancang alur antarmuka mobile di Figma yang mencakup pengingat obat, misi harian, informasi kesehatan, dan riwayat konsultasi secara terstruktur.",
+      tags: ["Figma", "Balsamiq", "Prototipe Mobile", "Pengingat Obat"],
     },
     slide2: {
       result:
-        "Terbentuk prototipe alur lengkap 26 layar dengan hierarki informasi kesehatan yang konsisten dan mudah dipindai.",
+        "Terbentuk rancangan antarmuka 17 layar mobile di Figma dengan pembagian alur navigasi dan tata letak informasi yang konsisten pada fitur utamanya.",
       learning:
-        "Pengelompokan status prioritas (jam minum obat & progres misi) mempercepat navigasi pasien tanpa menumpuk teks.",
+        "Pengelompokan informasi prioritas seperti jadwal pengingat obat, misi harian, dan riwayat konsultasi—membantu pengguna memindai informasi penting tanpa membuat layar terasa penuh.",
       metrics: [
-        { label: "Total Layar", value: "26" },
-        { label: "Modul Utama", value: "4 Alur" },
+        { label: "Total Layar", value: "17" },
+        { label: "Alur Utama", value: "5" },
         { label: "Alat Desain", value: "Figma" },
       ],
     },
-    documents: [{ label: "PDF Figma SapaSehat", docId: "sapasehat" }],
+    documents: [],
   },
   {
     id: "gogoals-figma",
     index: "02",
     title: "GoGoals — Aplikasi Tabungan Kolaboratif Grup",
-    subtitle: "Desain UI Mobile Figma (15 Layar) · Studi Kasus Mandiri",
-    contextLabel: "Figma · 15 Layar Mobile",
+    subtitle: "Desain Antarmuka Mobile di Figma · Studi Kasus Mandiri",
+    contextLabel: "UI/UX DESIGN",
     kind: "figma",
-    manualReplaceHint: "Ganti Manual · Wireframe / Konsep Masalah GoGoals",
-    honestNote: "Dibuat langsung di Figma memakai item UI gratis sebagai latihan tata letak data.",
-    galleryImages: [
-      {
-        src: gogoalsImg,
-        caption: "Konsep Awal & Alur Masalah GoGoals (Placeholder)",
-        isPlaceholder: true,
-      },
-    ],
+    figmaUrl: "https://www.figma.com/proto/vZDDr2IBfeZ47OqnMQ6LhT/GoGoals?node-id=2004-190&p=f&t=uEchVb4AkumuuM4t-1&scaling=scale-down&content-scaling=fixed&page-id=4%3A2",
+    honestNote: "Dirancang di Figma dengan aset UI pendukung sebagai eksplorasi mandiri (belum melalui uji kegunaan bersama responden).",
+    galleryImages: [],
     resultGallery: [
-      { src: "/assets/previews/gogoals_p1.png", caption: "Layar 1: Beranda Tabungan Aktif" },
-      { src: "/assets/previews/gogoals_p2.png", caption: "Layar 2: Donut Progres 70% & Tim" },
-      { src: "/assets/previews/gogoals_p3.png", caption: "Layar 3: Tambah Setoran" },
-      { src: "/assets/previews/gogoals_p4.png", caption: "Layar 4: Buat Target Go-Goal" },
-      { src: "/assets/previews/gogoals_p5.png", caption: "Layar 5: Undangan Gabung Grup" },
-      { src: "/assets/previews/gogoals_p6.png", caption: "Layar 6: Log Aktivitas Grup" },
-      { src: "/assets/previews/gogoals_p7.png", caption: "Layar 7: Riwayat Target Selesai" },
-      { src: "/assets/previews/gogoals_p8.png", caption: "Layar 8: Profil Pengguna" },
-      { src: "/assets/previews/gogoals_p9.png", caption: "Layar 9: Edit Profil" },
+      {
+        src: "/assets/sections/projects/gogoals/GoGoals.mp4",
+        caption: "Demo Prototype",
+        mediaType: "video",
+      },
+      {
+        src: "/assets/sections/projects/gogoals/buatakun.png",
+        caption: "Layar 1: Halaman Buat Akun",
+      },
+      {
+        src: "/assets/sections/projects/gogoals/beranda.png",
+        caption: "Layar 2: Halaman Beranda",
+      },
+      {
+        src: "/assets/sections/projects/gogoals/buattarget.png",
+        caption: "Layar 3: Halaman Buat Target Go-Goal",
+      },
+      {
+        src: "/assets/sections/projects/gogoals/detailtarget.png",
+        caption: "Layar 4: Halaman Detail Target Go-Goal",
+      },
+      {
+        src: "/assets/sections/projects/gogoals/tambahsetoran.png",
+        caption: "Layar 5: Halaman Tambah Setoran",
+      },
+      {
+        src: "/assets/sections/projects/gogoals/notifikasi.png",
+        caption: "Layar 6: Halaman Notifikasi",
+      },
     ],
     slide1: {
       problem:
-        "Menabung bersama teman atau tim sering membingungkan karena progres target gabungan dan status setoran tiap anggota sulit dipantau.",
+        "Menabung bersama teman atau kelompok sering menyulitkan karena progres target gabungan, tenggat, dan riwayat setoran kurang terpantau dalam satu tampilan.",
       solution:
-        "Menyusun 15 layar Figma dengan Donut Chart 70% target terkumpul, status setoran Tim Go-Goal, form tambah setoran, & riwayat.",
-      tags: ["15 Layar Figma", "Donut Chart 70%", "Tim Go-Goal", "Riwayat Target"],
+        "Merancang alur antarmuka mobile di Figma yang mencakup ringkasan target tabungan bersama, notifikasi aktivitas anggota, riwayat capaian, dan pengaturan profil.",
+      tags: ["Figma", "Prototipe Mobile", "Tabungan Grup"],
     },
     slide2: {
       result:
-        "Menghasilkan prototipe 15 layar tabungan bersama yang menampilkan nominal terkumpul, sisa target, dan status lunas anggota dalam satu layar.",
+        "Tersusun rancangan antarmuka mobile GoGoals di Figma dengan alur navigasi, kartu riwayat target, dan halaman profil yang konsisten.",
       learning:
-        "Visualisasi donat persentase dan badge status ('Lunas' / 'Sisa') membuat data keuangan grup jauh lebih cepat dipahami.",
+        "Memudahkan anggota kelompok membaca status capaian, notifikasi setoran, dan riwayat tabungan tanpa menumpuk informasi.",
       metrics: [
-        { label: "Total Layar", value: "15" },
-        { label: "Visual Utama", value: "Donut 70%" },
+        { label: "Total Layar", value: "14" },
+        { label: "Alur Utama", value: "3" },
         { label: "Alat Desain", value: "Figma" },
       ],
     },
-    documents: [{ label: "PDF Figma GoGoals", docId: "gogoals" }],
+    documents: [],
   },
   {
     id: "agung-konveksi-jati",
     index: "03",
-    title: "Agung Konveksi Blitar — Web Pemesanan Kaos Custom",
-    subtitle: "Proyek Web, Artikel Jurnal JATI ITN Malang Vol. 8 No. 3 & LOA (2024)",
-    contextLabel: "Web & Jurnal JATI · Vol. 8 No. 3",
+    title: "Agung Konveksi Blitar — Sistem E-Commerce Pemesanan Kaos",
+    subtitle: "Sistem E-Commerce Berbasis Web · Jurnal JATI Vol. 8 No. 3 (2024)",
+    contextLabel: "PENGEMBANGAN WEB",
     kind: "konveksi",
-    manualReplaceHint: "Ganti Manual · Ilustrasi Masalah / Alur Agung Konveksi",
+    doi: "10.36040/jati.v8i3.9681",
+    githubUrl: "https://github.com/hanikhh/Agung_Konveksi.git",
     galleryImages: [
       {
-        src: konveksiImg,
-        caption: "Ilustrasi Web Agung Konveksi (Placeholder)",
+        src: "/assets/sections/projects/agungkonveksi/alurprogram.png",
+        caption: "Alur Program",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/agungkonveksi/DADlevel0.png",
+        caption: "DAD Level 0",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/agungkonveksi/DADlevel1.png",
+        caption: "DAD Level 1",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/agungkonveksi/tabel.png",
+        caption: "Struktur Basis Data Tabel Pelanggan",
         isPlaceholder: true,
       },
     ],
     resultGallery: [
       {
-        src: "/assets/previews/loa_jati_p1.png",
-        caption: "LOA Resmi Jurnal JATI ITN Malang",
+        src: "/assets/sections/projects/agungkonveksi/Dashboardpengunjung.png",
+        caption: "Halaman Dashboard Pengunjung",
+        isPlaceholder: true,
       },
       {
-        src: konveksiImg,
-        caption: "Contoh Slot Tambah Gambar Hasil (Ganti dg Screenshot Jurnal Hal. 3383)",
+        src: "/assets/sections/projects/agungkonveksi/pemesanan.png",
+        caption: "Halaman Login",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/agungkonveksi/trackpesanan.png",
+        caption: "Halaman Track Pemesanan",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/agungkonveksi/cek transaksi.png",
+        caption: "Halaman Cek Transaksi",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/agungkonveksi/dashboardadmin.png",
+        caption: "Halaman Dashboard Admin",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/agungkonveksi/Dashboardpengunjung.png",
+        caption: "Halaman Dashboard Pengunjung",
         isPlaceholder: true,
       },
     ],
     slide1: {
       problem:
-        "Pemesanan kaos custom manual lewat WhatsApp membuat hitung estimasi harga lambat dan catatan ukuran/desain rentan tertukar.",
+        "Pemesanan kaos secara manual dan melalui WhatsApp menimbulkan kendala efisiensi waktu, biaya, serta pencatatan pesanan pada operasional harian.",
       solution:
-        "Merancang Flowchart, DAD Level 0–1, & skema 5 tabel MySQL dengan kalkulator estimasi otomatis, unggah desain, dan pelacakan status.",
-      tags: ["Flowchart & DAD", "5 Tabel MySQL", "Jurnal JATI Vol.8", "LOA Resmi"],
+        "Merancang flowchart alur pemesanan, DAD Level 0 dan Level 1, serta struktur tabel basis data (produk kaos, pemesanan, pembayaran, pelanggan, dan pengiriman).",
+      tags: ["Sistem Web", "Basis Data", "Flowchart", "DAD", "Black Box Testing", "PHP", "MySQL", "Draw.io"],
     },
     slide2: {
       result:
-        "Seluruh 7 skenario uji Black Box berjalan 100% valid serta resmi diterima (LOA 24 Apr 2024) dan terbit di Jurnal JATI ITN Malang Juni 2024.",
+        "Sistem memenuhi skenario uji black box (login, estimasi pengiriman, unggah desain, pengalihan chat WhatsApp, pengelolaan data, tampilan data konsumen, dan logout).",
       learning:
-        "Relasi 5 tabel terstruktur (pelanggan, pesanan, desain, transaksi, admin) menjaga akurasi detail custom order hingga produksi.",
+        "Mempermudah promosi dan pemesanan pelanggan, menyediakan alur pembayaran online, serta menyimpan data pesanan lebih terstruktur.",
       metrics: [
         { label: "Black Box", value: "7 / 7" },
-        { label: "Struktur DB", value: "5 Tabel" },
-        { label: "Publikasi", value: "JATI 2024" },
+        { label: "Struktur DB", value: "5" },
+        { label: "Publikasi", value: "2024" },
       ],
     },
-    documents: [
-      { label: "Artikel JATI", docId: "artikelJati" },
-      { label: "LOA JATI", docId: "loaJati" },
-    ],
+    validationTable: {
+      headers: [
+        "No",
+        "Masukan",
+        "Harapan",
+        "Hasil",
+      ],
+      rows: [
+        ["1.", "Login", "Akses akan diberikan ketika data yang dimasukkan akurat, dan akses ditolak jika data tersebut tidak valid", "Sesuai Harapan"],
+        ["2.", "Menentukan perkiraan pengiriman berdasarkan pilihan yang tersedia", "Sistem dapat menentukan perkiraan pengiriman biaya berdasarkan hasil input-an konsumen", "Sesuai Harapan"],
+        ["3.", "Mengunggah gambar desain", "Dapat meng-upload foto desain", "Sesuai Harapan"],
+        ["4.", "Fitur live chat (komunikasi langsung)", "Dapat membantu konsumen berkomunikasi dengan admin secara langsung", "Sesuai Harapan"],
+        ["5.", "Menambah, mengubah dan menghapus data", "Dapat menambahkan, mengubah, dan menghapus pilihan jenis kain, desain cetak, model, warna, dan ukuran kaos, serta jenis pemesanan", "Sesuai Harapan"],
+        ["6.", "Data konsumen", "Dapat menunjukkan pesanan pelanggan dan estimasi biayanya", "Sesuai Harapan"],
+        ["7.", "Logout", "Dapat keluar atau logout dari halaman", "Sesuai Harapan"],
+      ],
+    },
+    documents: [],
   },
   {
     id: "batik-djojo-koesoemo",
     index: "04",
-    title: "Batik Djojo Koesoemo Blitar — E-Commerce & Digital Storytelling",
-    subtitle: "Skripsi S1 TI, Prosiding SEMNAS INOTEK X 2026, LOA & Pemakalah",
-    contextLabel: "Skripsi & INOTEK X · batikdjojokoesoemo.my.id",
+    title: "Batik Djojo Koesoemo Blitar — Sistem Web E-Commerce dan Digital Storytelling",
+    subtitle: "Skripsi S1 Teknik Informatika · Prosiding SEMNAS INOTEK X 2026",
+    contextLabel: "PENGEMBANGAN WEB",
     kind: "batik",
+    doi: "10.29407/dcw2sh55",
+    githubUrl: "https://github.com/hanikhh/skripsi.git",
     externalUrl: {
       label: "Buka Website",
       href: "https://batikdjojokoesoemo.my.id",
     },
-    manualReplaceHint: "Ganti Manual · Ilustrasi E-Commerce Batik Djojo",
     galleryImages: [
       {
-        src: batikImg,
-        caption: "Ilustrasi E-Commerce Batik Djojo Koesoemo (Placeholder)",
+        src: "/assets/sections/projects/batikdjojo/rancangan/UCD.png",
+        caption: "UML - Use Case Diagram",
         isPlaceholder: true,
       },
-    ],
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/AD.png",
+        caption: "UML - Activity Diagram (Transaksi Produk)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/FC.png",
+        caption: "Flowchart - Digital Storytelling (Halaman Detail Produk)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/Beranda.png",
+        caption: "Wireframe 1 - Halaman Beranda Pengguna",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/DP.png",
+        caption: "Wireframe 2 - Halaman Detail Produk",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/DKM.png",
+        caption: "Wireframe 3 - Halaman Detail Kelas Membatik",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/DE.png",
+        caption: "Wireframe 4 - Halaman Detail Event",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/CK.png",
+        caption: "Wireframe 5 - Halaman Cerita Kami",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/Dashboard.png",
+        caption: "Wireframe 6 - Halaman Beranda Admin",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/Seniman.png",
+        caption: "Wireframe 7 - Halaman Manajemen Profil Seniman (Admin)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/Pesanan.png",
+        caption: "Wireframe 8 - Halaman Manajemen Pesanan (Admin)",
+        isPlaceholder: true,
+      },      {
+        src: "/assets/sections/projects/batikdjojo/rancangan/Keuangan.png",
+        caption: "Wireframe 9 - Halaman Laporan Keuangan (Admin)",
+        isPlaceholder: true,
+      },
+    ], 
     resultGallery: [
       {
-        src: batikImg,
-        caption: "Contoh Slot Galeri Hasil (Ganti dg Screenshot Skripsi Hal. 83–113)",
+        src: "/assets/sections/projects/batikdjojo/hasil/d1.png",
+        caption: "Layar Hasil 1 - Halaman Beranda Pengguna (A)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/d2.png",
+        caption: "Layar Hasil 1 - Halaman Beranda Pengguna (B)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/d3.png",
+        caption: "Layar Hasil 1 - Halaman Beranda Pengguna (C)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/dkat1.png",
+        caption: "Layar Hasil 2 - Halaman Detail Produk (A)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/dkat2.png",
+        caption: "Layar Hasil 2 - Halaman Detail Produk (B)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/dkat3.png",
+        caption: "Layar Hasil 2 - Halaman Detail Produk (C)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/dkel1.png",
+        caption: "Layar Hasil 3 - Halaman Detail Kelas Membatik (A)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/dkel2.png",
+        caption: "Layar Hasil 3 - Halaman Detail Kelas Membatik (B)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/de.png",
+        caption: "Layar Hasil 4 - Halaman Detail Event",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/ck1.png",
+        caption: "Layar Hasil 5 - Halaman Cerita Kami (A)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/ck2.png",
+        caption: "Layar Hasil 5 - Halaman Cerita Kami (B)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/ck3.png",
+        caption: "Layar Hasil 5 - Halaman Cerita Kami (C)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/db.png",
+        caption: "Layar Hasil 6 - Halaman Beranda Admin",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/mpsa.png",
+        caption: "Layar Hasil 7 - Halaman Manajemen Profil Seniman (Admin)",
+        isPlaceholder: true,
+      },
+      {
+        src: "/assets/sections/projects/batikdjojo/hasil/mpa1.png",
+        caption: "Layar Hasil 8 - Halaman Manajemen Pesanan (Admin)",
+        isPlaceholder: true,
+      },      {
+        src: "/assets/sections/projects/batikdjojo/hasil/lka.png",
+        caption: "Layar Hasil 9 - Halaman Laporan Keuangan (Admin)",
         isPlaceholder: true,
       },
     ],
     slide1: {
       problem:
-        "Penjualan & reservasi kelas membatik masih via WhatsApp/PDF statis sehingga stok rawan bentrok dan filosofi motif tidak tersampaikan.",
+        "Stok, transaksi, dan reservasi kelas batik masih manual (WhatsApp & PDF), berisiko overselling, beban admin tinggi, serta belum menyajikan filosofi batik secara interaktif.",
       solution:
-        "Membangun web full-stack Agile (React, NestJS, MySQL · 2 Sprint, 15 Backlog) dengan Hotspot Filosofi Motif, Audio Narasi, & Checkout WhatsApp.",
-      tags: ["15 Backlog Agile", "Hotspot & Audio", "SEMNAS INOTEK X", "LOA & Pemakalah"],
+        "Merancang dan Membangun web e-commerce yang mengintegrasikan katalog, reservasi kelas, CMS, laporan keuangan, konfirmasi WhatsApp, dan digital storytelling interaktif.",
+      tags: ["Web E-Commerce", "Digital Storytelling", "SEMNAS INOTEK X", "Agile", "UML", "Flowchart", "UI/UX Design", "UAT", "Black Box Testing", "NestJS", "ReactJS", "MySQL"],
     },
     slide2: {
       result:
-        "Rilis aktif di batikdjojokoesoemo.my.id dengan skor UAT 91,78% (n=30, Sangat Layak), Black Box 90,44%, & terbit di Prosiding INOTEK X 2026.",
+        "Berhasil di-deploy ke produksi (batikdjojokoesoemo.my.id) dengan keberhasilan uji fungsional (Black Box Testing) 90,44% dan kelayakan UAT 91,78% (Sangat Layak).",
       learning:
         "Solusi digital UMKM efektif ketika alur checkout (WhatsApp + rekap PDF) dan visual cerita motif disesuaikan dengan kesiapan mitra.",
       metrics: [
-        { label: "Skor UAT (n=30)", value: "91,78%" },
+        { label: "UAT", value: "91,78%" },
         { label: "Black Box", value: "90,44%" },
-        { label: "Prosiding", value: "Paper-78" },
+        { label: "Publikasi", value: "2026" },
+      ],
+    },
+    validationTable: {
+      headers: ["Keterangan", "Jumlah Skenario", "Persentase"],
+      rows: [
+        ["Skenario valid", "142", "90,44%"],
+        ["Skenario invalid", "15", "9,55%"],
+        ["Total", "157", "100%"],
       ],
     },
     documents: [
-      { label: "Skripsi", docId: "skripsi" },
-      { label: "Jurnal INOTEK", docId: "artikelInotek" },
-      { label: "LOA INOTEK", docId: "loaInotek" },
-      { label: "Pemakalah INOTEK", docId: "sertifInotek" },
+      { label: "Sertifikat Pemakalah", docId: "sertifInotek" },
     ],
+  },
+  {
+    id: "data-science-practice",
+    index: "05",
+    title: "Digital Talent Academy — Cleaning, Annotation & Exploratory Data",
+    subtitle: "Digital Talent Scholarship 2026 · Pelatihan",
+    contextLabel: "DATA SCIENCE",
+    kind: "data-science",
+    galleryImages: [],
+    resultGallery: [],
+    resources: [
+      {
+        label: "Script — Data Annotation Ulasan",
+        type: "Python",
+        href: "/assets/sections/projects/datascience/data_annatation.py",
+      },
+      {
+        label: "Dataset — Ulasan Pelanggan",
+        type: "CSV",
+        href: "/assets/sections/projects/datascience/ulasan_pelanggan_berlabel.csv",
+      },
+      {
+        label: "Script — Data Cleansing Insurance",
+        type: "Python",
+        href: "/assets/sections/projects/datascience/data_cleanising.py",
+      },
+      {
+        label: "Dataset — Insurance",
+        type: "CSV",
+        href: "/assets/sections/projects/datascience/insurance.csv",
+      },
+      {
+        label: "Script — Eksplorasi & Validasi Data",
+        type: "Python",
+        href: "/assets/sections/projects/datascience/eksplorasi_data.py",
+      },
+      {
+        label: "Dataset — Women's Clothing E-Commerce",
+        type: "CSV",
+        href: "/assets/sections/projects/datascience/women_clothing_ecommerce_sales.csv",
+      },
+      {
+        label: "Laporan — Data Annotation Ulasan Pelanggan",
+        type: "PDF",
+        href: "/assets/sections/projects/datascience/Laporan%20Praktikum%20Data%20Annotation%20Ulasan%20Pelanggan.pdf",
+      },
+      {
+        label: "Laporan — Data Cleansing Insurance",
+        type: "PDF",
+        href: "/assets/sections/projects/datascience/Laporan%20Praktikum%20Data%20Cleansing%20Insurance.pdf",
+      },
+      {
+        label: "Laporan — Menelaah & Memvalidasi Data",
+        type: "PDF",
+        href: "/assets/sections/projects/datascience/Laporan%20Praktikum%20Menelaah%20dan%20Memvalidasi%20Data.pdf",
+      },
+    ],
+    slide1: {
+      problem:
+        "Data dari dataset insurance, e-commerce, dan ulasan pelanggan perlu diperiksa sebelum dianalisis; nilai kosong atau tidak valid dapat memengaruhi kesimpulan, sementara ulasan belum dikelompokkan menjadi sentimen dan prioritas tindak lanjut.",
+      solution:
+        "Menggunakan Python, Pandas, dan NumPy untuk mengeksplorasi tipe serta kualitas data, membersihkan missing value dan outlier, memvalidasi konsistensi data, serta memberi label sentimen dan prioritas pada ulasan pelanggan.",
+      tags: [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Data Cleaning",
+        "Data Annotation",
+        "Exploratory Data Analysis",
+        "CSV",
+      ],
+    },
+    slide2: {
+      result:
+        "Tersedia tiga alur praktik terdokumentasi: anotasi sentimen dan prioritas ulasan, pembersihan dataset insurance, serta eksplorasi dan validasi data e-commerce.",
+      learning:
+        "Pemeriksaan tipe data, nilai kosong, nilai tidak valid, outlier, duplikasi, dan konsistensi perhitungan membantu menjaga kualitas data sebelum analisis.",
+      metrics: [
+        { label: "Alur Praktik", value: "3" },
+        { label: "Ulasan Berlabel", value: "20" },
+        { label: "Tools", value: "Python" },
+      ],
+    },
+    documents: [{ label: "Sertifikat Pelatihan", docId: "associateDataScientist" }],
   },
 ];
 
@@ -904,79 +1267,103 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "msib-batch-7",
     index: "01",
-    badge: "MSIB Batch 7 · Studi Independen",
-    title: "Studi Independen Bersertifikat — PT Ctech ERP Indonesia",
+    badge: "MSIB Batch 7",
+    title: "Studi Independen Bersertifikat",
+    roleTitle: "ERP Analyst · Manufacturing",
     programName:
       "Develop Digital Economy with Cloud Enterprise Resource Planning (ERP) Odoo – System Integration, AI & Data Scientist",
-    period: "6 September – 31 Desember 2024 · 908 Jam · 20 SKS · ID 10494997",
-    manualReplaceHint: "Ganti Manual / Tambah Screenshot Odoo (Laporan Hal. 39–40)",
-    galleryImages: [
-      {
-        src: erpImg,
-        caption: "Ilustrasi Odoo 17 & KNIME EcoBumi (Placeholder)",
-        isPlaceholder: true,
-      },
-      { src: "/assets/previews/msib_lp_p1.png", caption: "Silabus Learning Path MSIB Batch 7" },
-      { src: "/assets/previews/msib_ctech_p1.png", caption: "Sertifikat Kelulusan PT Ctech ERP" },
+    period: "6 September – 31 Desember 2024",
+    durationHours: 908,
+    organizationLabels: ["Kampus Merdeka", "PT Ctech ERP Indonesia", "Odoo 17"],
+    workflowSteps: [
+      "Analisis Proses",
+      "Konfigurasi Odoo 17",
+      "Migrasi Data",
+      "UAT & Dokumentasi",
     ],
-    problem:
-      "Alur manufaktur ramah lingkungan studi kasus PT EcoBumi belum terintegrasi antara bahan baku, produksi, akuntansi CoA, & hak akses.",
-    solution:
-      "Menyusun Fishbone GAP Analysis, diagram BPMN O2C/P2P, konfigurasi Odoo 17 (MTO, BoM, WC, MO), System Blueprint, 40 butir UAT, & cleaning data KNIME.",
-    result:
-      "Lulus 908 jam dengan nilai 89–100 di seluruh 10 unit kompetensi (ERP-APSI 100, Digital Learning 97, Presentasi & Roles 96) + Laporan Akhir lengkap.",
+    conceptualModules: ["Sales", "Purchase", "Inventory", "Manufacturing", "Accounting"],
     kemendikbudDocId: "msibKemendikbud",
     mitraDocId: "msibFinal",
     perMateriSlots: [
       {
         id: "materi-01",
         slotLabel: "Materi 01",
-        title: "Pengenalan Digital Learning (Dummy)",
+        date: "24 Des 2024",
+        title: "Creating A System Migration Plan Document",
+        certificateNumber: "2024-0469-06",
+        previewImage: "/assets/sections/experience/sertifmateri/15.png",
       },
       {
         id: "materi-02",
         slotLabel: "Materi 02",
-        title: "ERP – APSI Perancangan Digital Economy (Dummy)",
+        date: "24 Des 2024",
+        title: "ERP – APSI - Business",
+        certificateNumber: "2024-0257-02",
+        previewImage: "/assets/sections/experience/sertifmateri/15(1).png",
       },
       {
         id: "materi-03",
         slotLabel: "Materi 03",
-        title: "Instalasi Server & Konfigurasi Awal Odoo 17 (Dummy)",
+        date: "24 Des 2024",
+        title: "Transaction Demo",
+        certificateNumber: "2024-0416-05",
+        previewImage: "/assets/sections/experience/sertifmateri/15(2).png",
       },
       {
         id: "materi-04",
         slotLabel: "Materi 04",
-        title: "Simulasi Proses Bisnis O2C & P2P Odoo (Dummy)",
+        date: "24 Des 2024",
+        title: "Defining and Analyzing Ongoing Business Process Elements",
+        certificateNumber: "2024-0522-07",
+        previewImage: "/assets/sections/experience/sertifmateri/15(3).png",
       },
       {
         id: "materi-05",
         slotLabel: "Materi 05",
-        title: "Analisis Struktur Basis Data ERP (Dummy)",
+        date: "24 Des 2024",
+        title: "Master Data",
+        certificateNumber: "20244-0628-09",
+        previewImage: "/assets/sections/experience/sertifmateri/15(4).png",
       },
       {
         id: "materi-06",
         slotLabel: "Materi 06",
-        title: "Migrasi Data Master & Integrasi KNIME (Dummy)",
+        date: "24 Des 2024",
+        title: "Odoo Software",
+        certificateNumber: "2024-0310-03",
+        previewImage: "/assets/sections/experience/sertifmateri/15(5).png",
       },
       {
         id: "materi-07",
         slotLabel: "Materi 07",
-        title: "GAP Analysis & Pemetaan BPMN (Dummy)",
+        date: "24 Des 2024",
+        title: "Digital Learning",
+        certificateNumber: "2024-0204-01",
+        previewImage: "/assets/sections/experience/sertifmateri/15(6).png",
       },
       {
         id: "materi-08",
         slotLabel: "Materi 08",
-        title: "System Blueprint & Pengujian UAT (Dummy)",
+        date: "24 Des 2024",
+        title: "Odoo Project Consultant Supporting Document",
+        certificateNumber: "2024-0575-08",
+        previewImage: "/assets/sections/experience/sertifmateri/15(7).png",
       },
       {
         id: "materi-09",
         slotLabel: "Materi 09",
-        title: "Pengolahan & Visualisasi Data KNIME (Dummy)",
+        date: "24 Des 2024",
+        title: "Odoo Database Simulation",
+        certificateNumber: "2024-0363-04",
+        previewImage: "/assets/sections/experience/sertifmateri/15(8).png",
       },
       {
         id: "materi-10",
         slotLabel: "Materi 10",
-        title: "Presentasi Proyek & Kolaborasi Divisi (Dummy)",
+        date: "24 Des 2024",
+        title: "Final Project",
+        certificateNumber: "2024-0681-10",
+        previewImage: "/assets/sections/experience/sertifmateri/15(9).png",
       },
     ],
     competencyScores: [
@@ -1001,7 +1388,6 @@ export const BATIK_UAT_BREAKDOWN = [
   { group: "Admin Mitra (n=2)", score: 92.14 },
   { group: "Pengguna (n=28)", score: 92.1 },
   { group: "Total UAT (n=30)", score: 91.78 },
-  { group: "Black Box", score: 90.44 },
 ];
 
 export const CERTIFICATE_CATALOG_IDS: string[] = [
@@ -1036,7 +1422,7 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     period: "2010 – 2016",
     location: "Kota Blitar, Jawa Timur",
     highlight: "Nilai Ujian Nasional (UN): <b>249,5</b>/300",
-    isPlaceholder: true,    
+    isPlaceholder: true,
     notes:
       "- Nilai Rata-rata Rapor:** 87,08**/100\n- Nilai Ujian Madrasah:** 88,07**/100\n- Nilai Ujian Nasional (UN)\n  - Bahasa Indonesia: **82,0**/100\n  - Matematika: **82,5**/100\n  - Ilmu Pengetahuan Alam: **85,0**/100",
     logoUrl: sd,
@@ -1052,7 +1438,7 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     location: "Kota Blitar, Jawa Timur",
     highlight: "Nilai Ujian Nasional (UN): <b>341,5</b>/400",
     isPlaceholder: true,
-    notes: 
+    notes:
       "- Nilai Rata-rata Rapor: **88,4**/100\n- Nilai Ujian Sekolah: **88,5**/100\n- Nilai Ujian Nasional (UN)\n  - Bahasa Indonesia: **94,0**/100\n  - Bahasa Inggris: **80,0**/100\n  - Matematika: **90,0**/100\n  - Ilmu Pengetahuan Alam: **77,5**/100\n- Prestasi\n  - Peringkat **3** Kelas VIII I",
     logoUrl: smp,
     portraitPhoto: smpPortrait,
@@ -1066,8 +1452,7 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     period: "2019 – 2022",
     location: "Kota Blitar, Jawa Timur",
     highlight: "Nilai Ujian Sekolah: **85,73**/100",
-    notes:
-      "Jurusan: **IPA (Ilmu Pengetahuan Alam)**",
+    notes: "Jurusan: **IPA (Ilmu Pengetahuan Alam)**",
     logoUrl: sma,
     portraitPhoto: smaPortrait,
   },

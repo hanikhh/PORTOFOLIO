@@ -1,28 +1,26 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy, Download, Eye, FileDown, MapPin, Menu, X } from "lucide-react";
+import { Check, Copy, Download, Eye, MapPin, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 
 import daisy from "@/assets/daisy-head.png";
 import daisyFlowers from "@/assets/daisy.png";
 import heroPortrait from "@/assets/images/Hanik Profil.png";
 import { About, Contact, Marquee } from "@/components/portfolio/Bits";
-import { CertificatesSection } from "@/components/portfolio/CertificatesSection";
-import { CoreSkillsSection } from "@/components/portfolio/CoreSkillsSection";
 import { CursorBloom } from "@/components/portfolio/CursorBloom";
-import { EducationSection } from "@/components/portfolio/EducationSection";
-import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
-import { ManualImageSlot } from "@/components/portfolio/ManualImageSlot";
 import { PdfPreviewDialog } from "@/components/portfolio/PdfPreviewDialog";
-import { ProjectDeckSection } from "@/components/portfolio/ProjectDeckSection";
-import { RoleLab } from "@/components/portfolio/RoleLab";
 import { ScrollStem } from "@/components/portfolio/ScrollStem";
+import { CertificatesSection } from "@/components/portfolio/sections/certificates/CertificatesSection";
+import { RoleLab } from "@/components/portfolio/sections/career/RoleLab";
+import { EducationSection } from "@/components/portfolio/sections/education/EducationSection";
+import { ExperienceSection } from "@/components/portfolio/sections/experience/ExperienceSection";
+import { ProjectDeckSection } from "@/components/portfolio/sections/projects/ProjectDeckSection";
+import { CoreSkillsSection } from "@/components/portfolio/sections/skills/CoreSkillsSection";
 import { PDF_DOCUMENTS, PROFILE, type PdfDocumentItem } from "@/data/portfolioData";
 import { useReveal } from "@/hooks/useReveal";
 
 const title = "Hanik Hatul Halimah";
-const description =
-  "Portofolio Hanik Hatul Halimah";
+const description = "Portofolio Hanik Hatul Halimah";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -66,7 +64,7 @@ function SeedBadge() {
           <path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
         </defs>
         <text className="fill-ink font-sans text-[9.5px] font-semibold tracking-[0.26em] uppercase">
-          <textPath href="#ring">Siap Bekerja  ·  Open to Work  ·  2026   ·  </textPath>
+          <textPath href="#ring">Siap Bekerja · Open to Work · 2026 · </textPath>
         </text>
       </svg>
       <img
@@ -125,11 +123,6 @@ function Index() {
     } catch {
       toast.info("Salin URL dari bilah alamat browser untuk membagikan portofolio.");
     }
-  };
-
-  const handlePrintPdf = () => {
-    toast.info("Pilih 'Simpan sebagai PDF' pada dialog cetak browser.");
-    setTimeout(() => window.print(), 250);
   };
 
   return (
@@ -200,8 +193,8 @@ function Index() {
 
         <div className="mx-auto max-w-6xl px-6 pt-10 pb-6 md:px-10 md:pt-10">
           <div className="reveal flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm md:text-base font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-              <span className="text-foreground">{PROFILE.degree}</span>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base font-semibold tracking-[0.28em] text-muted-foreground uppercase md:text-lg">
+              <span className="text-foreground">Portofolio</span>
             </div>
             <SeedBadge />
           </div>
@@ -223,16 +216,8 @@ function Index() {
             <div className="inline-flex items-center rounded-xl border border-ink/25 bg-card p-0.5">
               <button
                 type="button"
-                onClick={handlePrintPdf}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-xs font-semibold text-background hover:opacity-90"
-              >
-                <FileDown className="h-3.5 w-3.5" />
-                Unduh PDF
-              </button>
-              <button
-                type="button"
                 onClick={handleCopyShareLink}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-xs font-semibold text-background hover:opacity-90"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-leaf" />
@@ -288,10 +273,10 @@ function Index() {
             <div className="sticker relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-card p-6 md:p-7">
               <div className="relative z-10">
                 <span className="text-[10px] font-semibold tracking-[0.24em] text-muted-foreground uppercase">
-                 Fokus Bidang & Minat Peran
+                  Fokus Bidang & Minat Peran
                 </span>
                 <h2 className="mt-3 font-display text-xl leading-snug text-foreground md:text-2xl">
-                  Administrasi &amp; Data Entry · UI/UX Design · ERP Odoo
+                  Administrasi · Data Entry · UI/UX Design · ERP Odoo· Data Scientist
                 </h2>
 
                 <div className="mt-5 translate-y-4 max-w-[220px] rounded-2xl border border-ink/15 bg-secondary/60 p-4">
