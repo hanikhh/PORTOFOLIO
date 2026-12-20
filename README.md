@@ -25,7 +25,7 @@ Tampilannya mengangkat tema bunga daisy dan bunga matahari dengan nuansa hangat.
 Pastikan Node.js dan npm sudah terpasang, lalu jalankan:
 
 ```bash
-git clone https://github.com/handummy/Portoaistudio.git
+https://github.com/hanikhh/PORTOFOLIO.git
 cd Portoaistudio
 npm ci
 npm run dev
