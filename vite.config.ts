@@ -6,10 +6,15 @@ import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
+  base: "/PORTOFOLIO/",
   plugins: [
     tanstackStart({
       // Route the server bundle through src/server.ts for SSR error handling.
       server: { entry: "server" },
+      prerender: {
+        enabled: true,
+      },
+      pages: [{ path: "/" }],
     }),
     viteReact(),
     tailwindcss(),

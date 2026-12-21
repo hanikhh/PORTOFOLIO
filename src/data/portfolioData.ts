@@ -17,6 +17,27 @@ import excelLogo from "@/assets/images/skills/microsoft-excel.svg";
 import canvaLogo from "@/assets/images/skills/canva.png";
 import mysqlLogo from "@/assets/images/skills/mysql.svg";
 import pythonLogo from "@/assets/images/skills/python.svg";
+
+function withBasePath<T>(value: T): T {
+  if (typeof value === "string") {
+    if (value.startsWith("/assets/")) {
+      return `${import.meta.env.BASE_URL}${value.slice(1)}` as T;
+    }
+    return value;
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(withBasePath) as T;
+  }
+
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, withBasePath(item)]),
+    ) as T;
+  }
+
+  return value;
+}
 export interface PdfDocumentItem {
   id: string;
   title: string;
@@ -170,7 +191,7 @@ export const PROFILE = {
     "Saya nyaman bekerja dalam alur yang terstruktur dan jelas aturannya. Namun, tetap senang menghadirkan pendekatan yang kreatif saat menata tampilan maupun alur informasi. Pengalaman saya meliputi pengelolaan data, dokumentasi dan pengujian alur ERP Odoo 17, analisis data dasar, pengolahan data, serta pembuatan rancangan antarmuka web dan aplikasi. Saya terbuka untuk berbagai peran di bidang administrasi, data entry, sistem ERP, UI/UX design, maupun pengolahan data. Saya juga siap menyesuaikan diri dengan kebutuhan kerja tim.",
 };
 
-export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
+export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = withBasePath({
   cvHanik: {
     id: "cvHanik",
     title: "Curriculum Vitae — Hanik Hatul Halimah",
@@ -369,7 +390,7 @@ export const PDF_DOCUMENTS: Record<string, PdfDocumentItem> = {
     totalPages: 1,
     usePdfEmbedPreview: true,
   },
-};
+});
 
 export const CAREER_EXPLORATIONS: CareerExploration[] = [
   {
@@ -747,7 +768,7 @@ export const SOFT_SKILL_BUTTONS: SkillButtonItem[] = [
   },
 ];
 
-export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
+export const FLAGSHIP_PROJECTS: FlagshipProject[] = withBasePath([
   {
     id: "sapasehat-figma",
     index: "01",
@@ -1261,9 +1282,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     },
     documents: [{ label: "Sertifikat Pelatihan", docId: "associateDataScientist" }],
   },
-];
+]);
 
-export const EXPERIENCES: ExperienceItem[] = [
+export const EXPERIENCES: ExperienceItem[] = withBasePath([
   {
     id: "msib-batch-7",
     index: "01",
@@ -1379,7 +1400,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       { code: "K10", name: "Presentasi & Roles", score: 96 },
     ],
   },
-];
+]);
 
 export const BATIK_UAT_BREAKDOWN = [
   { group: "Validator IT (n=2)", score: 84.54 },
